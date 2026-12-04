@@ -1,0 +1,9 @@
+-- P04_homeward_bone.cypher: 7 wierszy
+               boss           lokacja
+        Capra Demon Lower Undead Burg
+Ceaseless Discharge       Demon Ruins
+    Centipede Demon       Demon Ruins
+      Gaping Dragon        The Depths
+Great Grey Wolf Sif   Darkroot Garden
+           Pinwheel     The Catacombs
+       Taurus Demon       Undead Burg

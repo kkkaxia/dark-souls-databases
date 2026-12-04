@@ -1,0 +1,28 @@
+-- D04_bossowie_pelny_ranking.cypher: 26 wierszy
+                                       boss  liczba
+                              Gaping Dragon       3
+                        Great Grey Wolf Sif       3
+                                   Pinwheel       3
+                               Asylum Demon       2
+                               Bed of Chaos       2
+                                Capra Demon       2
+                        Ceaseless Discharge       2
+                            Centipede Demon       2
+                        Chaos Witch Quelaag       2
+Dragon Slayer Ornstein & Executioner Smough       2
+                             Gravelord Nito       2
+                                 Iron Golem       2
+                            Knight Artorias       2
+                 Manus, Father of the Abyss       2
+                        Moonlight Butterfly       2
+                         Sanctuary Guardian       2
+                                Stray Demon       2
+                               Taurus Demon       2
+                             Bell Gargoyles       1
+                      Black Dragon Kalameet       1
+                       Crossbreed Priscilla       1
+                         Dark Sun Gwyndolin       1
+                             Demon Firesage       1
+                                 Four Kings       1
+                       Gwyn, Lord of Cinder       1
+                        Seath the Scaleless       1

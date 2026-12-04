@@ -1,0 +1,3 @@
+-- D01_przedmioty_bez_powiazan.cypher: 1 wierszy
+ przedmioty
+         38

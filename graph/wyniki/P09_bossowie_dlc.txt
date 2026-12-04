@@ -1,0 +1,6 @@
+-- P09_bossowie_dlc.cypher: 4 wierszy
+                      boss                     lokacja   hp  dusze_ng
+Manus, Father of the Abyss          Chasm of the Abyss 6665     60000
+     Black Dragon Kalameet                  Royal Wood 5400     60000
+           Knight Artorias Oolacile Township Colosseum 3750     50000
+        Sanctuary Guardian            Sanctuary Garden 2565     30000

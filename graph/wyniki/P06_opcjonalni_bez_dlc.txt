@@ -1,0 +1,11 @@
+-- P06_opcjonalni_bez_dlc.cypher: 9 wierszy
+                boss                            lokacja
+         Capra Demon                  Lower Undead Burg
+     Centipede Demon                        Demon Ruins
+Crossbreed Priscilla           Painted World of Ariamis
+  Dark Sun Gwyndolin                         Anor Londo
+      Demon Firesage                        Demon Ruins
+       Gaping Dragon                         The Depths
+ Moonlight Butterfly                    Darkroot Garden
+         Stray Demon Northern Undead Asylum (Revisited)
+        Taurus Demon                        Undead Burg

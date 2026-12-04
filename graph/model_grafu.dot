@@ -1,0 +1,36 @@
+// Model grafu projektu zespołowego (Dark Souls) – rysunek poglądowy do sprawozdania.
+// Render: dot -Tpng -Gdpi=220 model_grafu.dot -o model_grafu.png   (na macOS: brew install graphviz)
+digraph model {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="1.25", fontname="Arial", splines=true];
+  node  [shape=plain, fontname="Arial", fontsize=11];
+  edge  [fontname="Arial", fontsize=10, color="#3c4a5c", fontcolor="#1f2a37", arrowsize=0.8, penwidth=1.2];
+
+  Boss [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" style="rounded" bgcolor="#FDECEC" color="#B83232">
+    <tr><td><b>Boss</b>  <font point-size="9">(26)</font></td></tr>
+    <tr><td align="left" balign="left"><font point-size="9">boss_id, name, kind,<br/>is_optional, is_dlc,<br/>souls_ng, souls_ng_plus, souls_ng_plus_2,<br/>hp_ng_max, enemies, attacks</font></td></tr></table>>];
+
+  Item [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" style="rounded" bgcolor="#E8F1FB" color="#2B6CB0">
+    <tr><td><b>Item</b>  <font point-size="9">(137 – etykieta główna)</font></td></tr>
+    <tr><td align="left" balign="left"><font point-size="9">item_id, name, summary</font></td></tr></table>>];
+
+  Location [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" style="rounded" bgcolor="#EAF6EC" color="#2F7D3B">
+    <tr><td><b>Location</b>  <font point-size="9">(22)</font></td></tr>
+    <tr><td align="left" balign="left"><font point-size="9">loc_id, name, has_dlc_boss</font></td></tr></table>>];
+
+  ItemType [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" style="rounded" bgcolor="#F3EEFB" color="#6B46C1">
+    <tr><td><b>ItemType</b>  <font point-size="9">(10)</font></td></tr>
+    <tr><td align="left"><font point-size="9">name</font></td></tr></table>>];
+
+  DamageType [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" style="rounded" bgcolor="#FFF6E5" color="#B7791F">
+    <tr><td><b>DamageType</b>  <font point-size="9">(13)</font></td></tr>
+    <tr><td align="left"><font point-size="9">name</font></td></tr></table>>];
+
+  Boss -> Item       [label=<<b>DROPS</b> (47)<br/><font point-size="9">condition</font>>];
+  Boss -> Location   [label=<<b>GUARDS</b> (26)>];
+  Boss -> DamageType [label=<<b>DEALS</b> (49)<br/><font point-size="9">attacks, max_damage</font>>];
+  Item -> Location   [label=<<b>FOUND_IN</b> (190)>];
+  Item -> ItemType   [label=<<b>OF_TYPE</b> (137)>];
+
+  { rank=same; Item; DamageType; }
+  { rank=same; Location; ItemType; }
+}

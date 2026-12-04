@@ -1,0 +1,7 @@
+-- P14b_wspolne_przedmioty.cypher: 5 wierszy
+                           lokacja  wspolne                                                                                            przedmioty
+                      Lost Izalith        6 [Divine Blessing, Titanite Chunk, Soul of a Hero, Twinkling Titanite, Sunlight Medal, Demon Titanite]
+                    Sen's Fortress        5                  [Divine Blessing, Titanite Chunk, Soul of a Hero, Silver Coin, Large Titanite Shard]
+The Duke's Archives & Crystal Cave        5                   [Titanite Chunk, Soul of a Hero, Twinkling Titanite, Silver Coin, Fire Keeper Soul]
+       Oolacile Township Colosseum        4                               [Titanite Chunk, Twinkling Titanite, Silver Coin, Large Titanite Shard]
+                        Royal Wood        3                                                       [Titanite Chunk, Gold Coin, Twinkling Titanite]

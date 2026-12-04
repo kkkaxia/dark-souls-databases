@@ -1,0 +1,17 @@
+-- D07_wspolne_pelny_ranking.cypher: 15 wierszy
+                           lokacja  wspolne
+                      Lost Izalith        6
+                    Sen's Fortress        5
+The Duke's Archives & Crystal Cave        5
+       Oolacile Township Colosseum        4
+                        Royal Wood        3
+                     Undead Parish        3
+                Chasm of the Abyss        2
+                   Darkroot Garden        2
+          Painted World of Ariamis        2
+                     The Catacombs        2
+                       Undead Burg        2
+                       Demon Ruins        1
+           Kiln of the First Flame        1
+                        The Depths        1
+                Tomb of the Giants        1

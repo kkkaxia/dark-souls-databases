@@ -1,0 +1,22 @@
+-- D03_lokacje_pelny_ranking.cypher: 20 wierszy
+                           lokacja  przedmioty
+The Duke's Archives & Crystal Cave          19
+                   Darkroot Garden          17
+                     Undead Parish          17
+                       Undead Burg          16
+                        Anor Londo          12
+                      Lost Izalith          12
+       Oolacile Township Colosseum          12
+                        The Depths          12
+                        Royal Wood          10
+                    Sen's Fortress          10
+                       Demon Ruins           9
+          Painted World of Ariamis           9
+                     The Catacombs           8
+                Chasm of the Abyss           7
+                 Lower Undead Burg           7
+            Northern Undead Asylum           5
+           Kiln of the First Flame           3
+                Tomb of the Giants           3
+                  Quelaag's Domain           1
+                         The Abyss           1

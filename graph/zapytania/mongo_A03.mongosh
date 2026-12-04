@@ -1,0 +1,15 @@
+// A03 z Lab. 4 (queries.js) – bossowie z największą liczbą nagród będących przedmiotami z kolekcji items ($lookup)
+db.bosses.aggregate([
+  {"$unwind": "$rewards.drops"},
+  {"$unwind": "$rewards.drops.items"},
+  {"$match": {"rewards.drops.items.item_id": {"$ne": null}}},
+  {"$lookup": {"from": "items", "localField": "rewards.drops.items.item_id",
+               "foreignField": "_id", "as": "item"}},
+  {"$unwind": "$item"},
+  {"$group": {"_id": "$name", "item_names": {"$addToSet": "$item.name"},
+              "n": {"$sum": 1}}},
+  {"$project": {"boss": "$_id", "_id": 0, "n_items": {"$size": "$item_names"},
+                "item_names": 1}},
+  {"$sort": {"n_items": -1, "boss": 1}},
+  {"$limit": 5}
+])

@@ -1,0 +1,27 @@
+boss_id,name,kind,is_optional,is_dlc,souls_ng,souls_ng_plus,souls_ng_plus_2,hp_ng_max,enemies,attacks
+boss_asylum_demon,Asylum Demon,solo_boss,false,false,2000,10000,12500,813,1,5
+boss_stray_demon,Stray Demon,solo_boss,true,false,20000,40000,40000,5350,1,4
+boss_taurus_demon,Taurus Demon,solo_boss,true,false,3000,15000,18750,879,1,5
+boss_bell_gargoyles,Bell Gargoyles,duo_boss,false,false,10000,50000,50000,999,2,6
+boss_capra_demon,Capra Demon,duo_boss,true,false,6000,30000,30000,1176,2,3
+boss_gaping_dragon,Gaping Dragon,solo_boss,true,false,25000,75000,80625,4660,1,4
+boss_chaos_witch_quelaag,Chaos Witch Quelaag,solo_boss,false,false,20000,60000,64200,3139,1,4
+boss_moonlight_butterfly,Moonlight Butterfly,solo_boss,true,false,10000,40000,42800,1255,1,4
+boss_great_grey_wolf_sif,Great Grey Wolf Sif,solo_boss,false,false,40000,120000,128400,3432,1,3
+boss_iron_golem,Iron Golem,solo_boss,false,false,40000,120000,128400,2800,1,4
+boss_dragon_slayer_ornstein_and_executioner_smough,Dragon Slayer Ornstein & Executioner Smough,duo_boss,false,false,50000,150000,160500,2645,2,4
+boss_dark_sun_gwyndolin,Dark Sun Gwyndolin,solo_boss,true,false,40000,120000,128400,2011,1,3
+boss_crossbreed_priscilla,Crossbreed Priscilla,solo_boss,true,false,30000,60000,60000,2300,1,3
+boss_seath_the_scaleless,Seath the Scaleless,solo_boss,false,false,60000,120000,132000,5525,1,3
+boss_pinwheel,Pinwheel,solo_boss,false,false,15000,60000,60000,1326,1,3
+boss_gravelord_nito,Gravelord Nito,solo_boss,false,false,60000,120000,128400,4317,1,3
+boss_four_kings,Four Kings,duo_boss,false,false,60000,180000,180000,9504,1,3
+boss_ceaseless_discharge,Ceaseless Discharge,solo_boss,false,false,20000,40000,40000,4200,1,4
+boss_demon_firesage,Demon Firesage,solo_boss,true,false,20000,40000,40000,5950,1,3
+boss_centipede_demon,Centipede Demon,solo_boss,true,false,40000,80000,80000,3432,1,3
+boss_bed_of_chaos,Bed of Chaos,solo_boss,false,false,60000,120000,135000,2,1,3
+boss_gwyn_lord_of_cinder,"Gwyn, Lord of Cinder",solo_boss,false,false,70000,140000,150500,4185,1,3
+boss_sanctuary_guardian,Sanctuary Guardian,solo_boss,false,true,30000,60000,60000,2565,1,4
+boss_knight_artorias,Knight Artorias,solo_boss,false,true,50000,100000,107000,3750,1,3
+boss_black_dragon_kalameet,Black Dragon Kalameet,solo_boss,true,true,60000,120000,128400,5400,1,4
+boss_manus_father_of_the_abyss,"Manus, Father of the Abyss",solo_boss,false,true,60000,120000,128400,6665,1,4

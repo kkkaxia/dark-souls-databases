@@ -1,0 +1,12 @@
+-- P11_przedmioty_wg_typu.cypher: 10 wierszy
+             typ  przedmioty
+             Key          25
+            Soul          21
+      Consumable          20
+Multiplayer Item          15
+Upgrade Material          14
+   Miscellaneous          13
+           Ember           9
+Key Bonfire Item           8
+      Projectile           7
+         Carving           5

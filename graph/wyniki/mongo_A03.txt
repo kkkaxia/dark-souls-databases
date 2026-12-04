@@ -1,0 +1,29 @@
+darksouls_db> 
+darksouls_db> | | | | | | | | | | | | | [
+  {
+    item_names: [ 'Homeward Bone', 'Blighttown Key', 'Twin Humanities' ],
+    boss: 'Gaping Dragon',
+    n_items: 3
+  },
+  {
+    item_names: [ 'Humanity (Item)', 'Soul of Sif', 'Homeward Bone' ],
+    boss: 'Great Grey Wolf Sif',
+    n_items: 3
+  },
+  {
+    item_names: [ 'Homeward Bone', 'Rite of Kindling', 'Humanity (Item)' ],
+    boss: 'Pinwheel',
+    n_items: 3
+  },
+  {
+    item_names: [ 'Humanity (Item)', "Big Pilgrim's Key" ],
+    boss: 'Asylum Demon',
+    n_items: 2
+  },
+  {
+    item_names: [ 'Humanity (Item)', "Bed of Chaos' Soul" ],
+    boss: 'Bed of Chaos',
+    n_items: 2
+  }
+]
+darksouls_db> 

@@ -1,0 +1,138 @@
+item_id,type
+item_chaos_flame_ember,Ember
+item_crystal_ember,Ember
+item_dark_ember,Ember
+item_divine_ember,Ember
+item_enchanted_ember,Ember
+item_large_divine_ember,Ember
+item_large_flame_ember,Ember
+item_large_magic_ember,Ember
+item_very_large_ember,Ember
+item_annex_key,Key
+item_archive_prison_extra_key,Key
+item_archive_tower_cell_key,Key
+item_archive_tower_giant_door_key,Key
+item_archive_tower_giant_cell_key,Key
+item_armor_smithbox,Key Bonfire Item
+item_basement_key,Key
+item_big_pilgrims_key,Key
+item_blighttown_key,Key
+item_bottomless_box,Key Bonfire Item
+item_broken_pendant,Key
+item_cage_key,Key
+item_crest_key,Key
+item_crest_of_artorias,Key
+item_dungeon_cell_key,Key
+item_key_to_depths,Key
+item_key_to_new_londo_ruins,Key
+item_key_to_the_seal,Key
+item_master_key,Key
+item_mystery_key,Key
+item_peculiar_doll,Key
+item_repairbox,Key Bonfire Item
+item_residence_key,Key
+item_sewer_chamber_key,Key
+item_undead_asylum_f2_east_key,Key
+item_undead_asylum_f2_west_key,Key
+item_watchtower_basement_key,Key
+item_weapon_smithbox,Key
+item_affidavit,Miscellaneous
+item_alluring_skull,Projectile
+item_binoculars,Miscellaneous
+item_black_eye_orb,Miscellaneous
+item_black_firebomb,Projectile
+item_black_separation_crystal,Miscellaneous
+item_bloodred_moss_clump,Consumable
+item_blooming_purple_moss_clump,Consumable
+item_blue_eye_orb,Multiplayer Item
+item_book_of_the_guilty,Multiplayer Item
+item_hello_carving,Carving
+item_help_me_carving,Carving
+item_im_sorry_carving,Carving
+item_thank_you_carving,Carving
+item_very_good_carving,Carving
+item_charcoal_pine_resin,Consumable
+item_copper_coin,Miscellaneous
+item_cracked_red_eye_orb,Multiplayer Item
+item_darksign,Miscellaneous
+item_divine_blessing,Consumable
+item_dragon_eye,Multiplayer Item
+item_dragon_head_stone,Miscellaneous
+item_dragon_torso_stone,Miscellaneous
+item_dried_finger,Multiplayer Item
+item_dung_pie,Projectile
+item_egg_vermifuge,Consumable
+item_elizabeths_mushroom,Consumable
+item_estus_flask_dark_souls,Consumable
+item_eye_of_death,Multiplayer Item
+item_fire_keeper_soul,Consumable
+item_firebomb,Projectile
+item_gold_coin,Miscellaneous
+item_gold_pine_resin,Consumable
+item_green_blossom,Consumable
+item_homeward_bone,Consumable
+item_humanity_item,Consumable
+item_indictment,Multiplayer Item
+item_lloyds_talisman,Projectile
+item_orange_guidance_soapstone,Multiplayer Item
+item_pendant,Miscellaneous
+item_poison_throwing_knife,Projectile
+item_prism_stone_dark_souls,Consumable
+item_purging_stone,Consumable
+item_purple_cowards_crystal,Multiplayer Item
+item_purple_moss_clump,Consumable
+item_red_eye_orb,Multiplayer Item
+item_red_sign_soapstone,Multiplayer Item
+item_repair_powder,Consumable
+item_rite_of_kindling,Key Bonfire Item
+item_rotten_pine_resin,Consumable
+item_rubbish,Miscellaneous
+item_servant_roster,Multiplayer Item
+item_silver_coin,Miscellaneous
+item_silver_pendant,Miscellaneous
+item_souvenir_of_reprisal,Multiplayer Item
+item_sunlight_medal,Multiplayer Item
+item_throwing_knife,Projectile
+item_transient_curse,Consumable
+item_twin_humanities,Consumable
+item_white_sign_soapstone,Multiplayer Item
+item_soul_of_the_four_kings,Key Bonfire Item
+item_soul_of_seath_the_scaleless,Key Bonfire Item
+item_core_of_an_iron_golem,Consumable
+item_guardian_soul,Soul
+item_large_soul_of_a_brave_warrior,Soul
+item_large_soul_of_a_lost_undead,Soul
+item_large_soul_of_a_nameless_soldier,Soul
+item_large_soul_of_a_proud_knight,Soul
+item_gravelord_nitos_soul,Key Bonfire Item
+item_bed_of_chaos_soul,Key Bonfire Item
+item_soul_of_a_brave_warrior,Soul
+item_soul_of_a_great_hero,Soul
+item_soul_of_a_hero,Soul
+item_soul_of_a_lost_undead,Soul
+item_soul_of_a_nameless_soldier,Soul
+item_soul_of_a_proud_knight,Soul
+item_soul_of_artorias,Soul
+item_soul_of_gwyn_lord_of_cinder,Soul
+item_soul_of_gwyndolin,Soul
+item_soul_of_manus,Soul
+item_soul_of_ornstein,Soul
+item_soul_of_priscilla,Soul
+item_soul_of_quelaag,Soul
+item_soul_of_sif,Soul
+item_soul_of_smough,Soul
+item_soul_of_the_moonlight_butterfly,Soul
+item_titanite_shard,Upgrade Material
+item_large_titanite_shard,Upgrade Material
+item_titanite_slab,Upgrade Material
+item_green_titanite_shard,Upgrade Material
+item_blue_titanite_chunk,Upgrade Material
+item_blue_titanite_slab,Upgrade Material
+item_demon_titanite,Upgrade Material
+item_dragon_scale,Upgrade Material
+item_red_titanite_chunk,Upgrade Material
+item_red_titanite_slab,Upgrade Material
+item_titanite_chunk,Upgrade Material
+item_twinkling_titanite,Upgrade Material
+item_white_titanite_chunk,Upgrade Material
+item_white_titanite_slab,Upgrade Material

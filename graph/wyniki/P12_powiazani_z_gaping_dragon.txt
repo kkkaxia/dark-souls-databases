@@ -1,0 +1,11 @@
+-- P12_powiazani_z_gaping_dragon.cypher: 9 wierszy
+                      boss        przedmioty                  lokacje
+              Asylum Demon  [Blighttown Key] [Northern Undead Asylum]
+              Bed of Chaos [Twin Humanities]           [Lost Izalith]
+               Capra Demon [Twin Humanities]      [Lower Undead Burg]
+       Ceaseless Discharge   [Homeward Bone]            [Demon Ruins]
+           Centipede Demon   [Homeward Bone]            [Demon Ruins]
+            Demon Firesage   [Homeward Bone]            [Demon Ruins]
+       Great Grey Wolf Sif [Twin Humanities]        [Darkroot Garden]
+Manus, Father of the Abyss [Twin Humanities]     [Chasm of the Abyss]
+       Moonlight Butterfly [Twin Humanities]        [Darkroot Garden]

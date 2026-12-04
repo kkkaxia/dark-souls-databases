@@ -1,0 +1,24 @@
+-- D06_suma_dusz_pelny_ranking.cypher: 22 wierszy
+                           lokacja  suma_dusz  bossowie
+                        Anor Londo      90000         2
+                       Demon Ruins      80000         3
+           Kiln of the First Flame      70000         1
+                Chasm of the Abyss      60000         1
+                      Lost Izalith      60000         1
+                        Royal Wood      60000         1
+                         The Abyss      60000         1
+The Duke's Archives & Crystal Cave      60000         1
+                Tomb of the Giants      60000         1
+                   Darkroot Garden      50000         2
+       Oolacile Township Colosseum      50000         1
+                    Sen's Fortress      40000         1
+          Painted World of Ariamis      30000         1
+                  Sanctuary Garden      30000         1
+                        The Depths      25000         1
+Northern Undead Asylum (Revisited)      20000         1
+                  Quelaag's Domain      20000         1
+                     The Catacombs      15000         1
+                     Undead Parish      10000         1
+                 Lower Undead Burg       6000         1
+                       Undead Burg       3000         1
+            Northern Undead Asylum       2000         1

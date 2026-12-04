@@ -1,0 +1,51 @@
+dokumenty: items 137, bosses 26
+wpisy nagród bossów (rewards.drops[].items[]): 94
+  z odpowiednikiem w items (item_id): 47, różnych par boss–przedmiot: 47
+  bez odpowiednika (item_id = null): 47
+    Asylum Demon: Demon's Great Hammer
+    Taurus Demon: Demon's Greataxe
+    Bell Gargoyles: Gargoyle Tail Axe
+    Bell Gargoyles: Gargoyle Halberd
+    Bell Gargoyles: Gargoyle Helm
+    Bell Gargoyles: Gargoyle's Shield
+    Capra Demon: Key to the Depths
+    Capra Demon: Demon Great Machete
+    Gaping Dragon: Dragon King Greataxe
+    Chaos Witch Quelaag: Quelaag's Furysword
+    Chaos Witch Quelaag: Chaos Blade
+    Moonlight Butterfly: Moonlight Butterfly Horn
+    Moonlight Butterfly: Crystal Ring Shield
+    Great Grey Wolf Sif: Covenant of Artorias
+    Great Grey Wolf Sif: Greatsword of Artorias (True)
+    Great Grey Wolf Sif: Greatsword of Artorias (Cursed)
+    Great Grey Wolf Sif: Greatshield of Artorias
+    Iron Golem: Golem Axe
+    Iron Golem: Dragon Bone Fist
+    Dragon Slayer Ornstein & Executioner Smough: Leo Ring
+    Dragon Slayer Ornstein & Executioner Smough: Ornstein's Armor Set (for purchase from Domhnall of Zena)
+    Dragon Slayer Ornstein & Executioner Smough: Smough's Armor Set (for purchase from Domhnall of Zena)
+    Dark Sun Gwyndolin: Sunlight Blade
+    Dark Sun Gwyndolin: Brass Armor set
+    Dark Sun Gwyndolin: Darkmoon Bow
+    Dark Sun Gwyndolin: Tin Darkmoon Catalyst
+    Crossbreed Priscilla: Priscilla's Dagger
+    Crossbreed Priscilla: Lifehunt Scythe
+    Seath the Scaleless: Bequeathed Lord Soul Shard
+    Seath the Scaleless: Moonlight Greatsword
+    Pinwheel: Mask of the Father
+    Pinwheel: Mask of the Mother
+    Pinwheel: Mask of the Child
+    Four Kings: Bequeathed Lord Soul Shard
+    Demon Firesage: Demon's Catalyst.
+    Centipede Demon: Orange Charred Ring
+    Centipede Demon: Orange Charred Ring
+    Gwyn, Lord of Cinder: Great Lord Greatsword
+    Gwyn, Lord of Cinder: Sunlight Spear (miracle)
+    Gwyn, Lord of Cinder: Set of the Great Lord
+    Sanctuary Guardian: Guardian Tail
+    Knight Artorias: Abyss Greatsword
+    Knight Artorias: Gold Tracer
+    Knight Artorias: Dark Silver Tracer
+    Black Dragon Kalameet: Calamity Ring
+    Black Dragon Kalameet: Obsidian Greatsword
+    Manus, Father of the Abyss: Manus Catalyst
