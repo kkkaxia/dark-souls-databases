@@ -24,5 +24,13 @@
     "recall": 1.0
   },
   "corrections": 16,
-  "submitted wrong links on shifted rows": 11
+  "submitted wrong links": {
+    "shifted rows": 11,
+    "place mentioned in passing": 15,
+    "spelling": 1
+  },
+  "submitted missed links": {
+    "shifted rows": 11,
+    "spelling": 10
+  }
 }

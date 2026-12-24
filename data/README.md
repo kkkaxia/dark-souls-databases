@@ -31,14 +31,23 @@ the text for every link:
 
 Three things went wrong in the coursework:
 
+| Cause | Wrong links | Missed links |
+|---|---|---|
+| shifted row | 11 | 11 |
+| place mentioned in passing | 15 | |
+| other spelling | 1 | 10 |
+
 - **A shifted row.** In the item list the text for the Large Ember appears twice and the item itself is missing. The texts of the next 15 items therefore belong
-  to the item one row higher. That gave 11 of the 27 wrong links and 11 of the 21 missing ones. The build moves the texts back. The text for the Cage Key was
+  to the item one row higher. The build moves the texts back. The text for the Cage Key was
   overwritten in the source, so this item has no place.
-- **Places mentioned in passing.** "By the lift to Undead Parish" is not in Undead Parish. The 16 links of this kind are listed with a reason in
-  [`link_corrections.csv`](link_corrections.csv) and removed.
-- **Other spellings.** "Tomb of Giants" and "Undead Asylum" were not recognised, which left out the other 10 links.
+- **Places mentioned in passing.** "By the lift to Undead Parish" is not in Undead Parish. The links of this kind are listed with a reason in
+  [`link_corrections.csv`](link_corrections.csv) and removed. The list has 16 rows. One of them, Twin Humanities in the Tomb of the Giants,
+  was not in the coursework: the current rule found it after the spelling was added.
+- **Other spellings.** "Tomb of Giants" and "Undead Asylum" were not recognised. "Northern Undead Asylum (Return)" was read as the first visit,
+  so one link led to the wrong place.
 
 The recall of 1.000 is measured on the same texts that were used to improve the rule, so it says nothing about other texts. "Correct" means that the link agrees with the
 source. Nobody checked the source against the game.
 
-`submitted_links.csv` holds the links from the coursework, `link_quality.json` the numbers from the table.
+`submitted_links.csv` holds the links from the coursework, `link_quality.json` the numbers from both tables. `SHA256SUMS` has the checksums of the
+three collections, the build writes it and a test compares them.

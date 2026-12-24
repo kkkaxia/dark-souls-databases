@@ -13,8 +13,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 ### Fixed
 
-- Texts of 15 items belonged to the item one row higher, a mistake in the source list. With places mentioned in passing it gave 27 wrong links out of
-  190 between items and places, and 21 links were missing.
+- 27 of 190 links between items and places were wrong and 21 were missing. Texts of 15 items belonged to the item one row higher, a mistake in the
+  source list (11 wrong, 11 missing). Places mentioned in passing were counted (15 wrong). Some spellings were not recognised (1 wrong, 10 missing).
 - The Asylum Demon was connected with the Gaping Dragon through the Blighttown Key. That answer had nine bosses, now it has eight.
 - `LIMIT 5` cut a tie: six places give 60,000 souls and only two were shown. Equal places now share a rank.
 - Five attacks with "Normal" damage were counted apart from physical damage: 55 became 60.
@@ -22,7 +22,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 ### Added
 
-- `soulsdb compare`: 657 variants of the questions in both databases, no differences.
+- `soulsdb compare`: 1,027 variants of the questions in both databases, no differences.
+- `soulsdb ask` explains a name or a number that makes no sense.
 - A page with the graph, a measurement on a random graph and a notebook.
 - Tests without databases, and tests with both databases in CI.
 - README in English and Polish.

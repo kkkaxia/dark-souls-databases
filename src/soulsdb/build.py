@@ -6,6 +6,7 @@ so they are read during the build and never saved.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -178,17 +179,28 @@ def build(data: Path = DATA) -> dict[str, list[dict]]:
             for place in sorted(places.values(), key=lambda d: d["_id"])
         ],
     }
+    checksums = []
     for name, documents in collections.items():
-        lines = (json.dumps(d, ensure_ascii=False) + "\n" for d in documents)
-        (data / f"{name}.jsonl").write_text("".join(lines), encoding="utf-8")
+        text = "".join(json.dumps(d, ensure_ascii=False) + "\n" for d in documents)
+        (data / f"{name}.jsonl").write_text(text, encoding="utf-8")
+        checksums.append(f"{hashlib.sha256(text.encode()).hexdigest()}  {name}.jsonl\n")
+    (data / "SHA256SUMS").write_text("".join(checksums), encoding="utf-8")
     submitted = {tuple(line.split(",")) for line in (data / "submitted_links.csv").read_text().split()[1:]}
     shifted = {f"item_{slug(item_name(row['name']))}" for row in rows[FIRST_SHIFTED : LAST_SHIFTED + 1]}
+    wrong, missed = submitted - links, links - submitted
+    wrong_shifted = {link for link in wrong if link[0] in shifted}
+    missed_shifted = {link for link in missed if link[0] in shifted}
     report = {
         "submitted": quality(submitted, links),
         "rule on shifted rows": quality(found_links(rows, finder), links),
         "rule on repaired rows": quality(rule, links),
         "corrections": len(corrections),
-        "submitted wrong links on shifted rows": sum(item in shifted for item, _ in submitted - links),
+        "submitted wrong links": {
+            "shifted rows": len(wrong_shifted),
+            "place mentioned in passing": len(wrong & corrections - wrong_shifted),
+            "spelling": len(wrong - corrections - wrong_shifted),
+        },
+        "submitted missed links": {"shifted rows": len(missed_shifted), "spelling": len(missed - missed_shifted)},
     }
     (data / "link_quality.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return collections

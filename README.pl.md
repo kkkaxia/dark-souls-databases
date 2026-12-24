@@ -11,7 +11,7 @@
 
 # Dark Souls w dwóch bazach danych
 
-26 bossów, 22 miejsca i 137 przedmiotów zapisano jako dokumenty w MongoDB i jako graf w Neo4j. Obie bazy dostają te same dwanaście pytań w 657
+26 bossów, 22 miejsca i 137 przedmiotów zapisano jako dokumenty w MongoDB i jako graf w Neo4j. Obie bazy dostają te same dwanaście pytań w 1027
 wariantach, a każdą odpowiedź porównuje się z trzecią, obliczoną w zwykłym Pythonie. Nie ma żadnych różnic.
 
 [Strona z grafem](https://kkkaxia.github.io/dark-souls-databases/) | [Pytania](#pytania) | [Najdłuższa ścieżka](#najdłuższa-ścieżka) | [Znalezione błędy](#błędy-znalezione-przy-przepisywaniu) | [Uruchomienie](#uruchomienie)
@@ -20,7 +20,7 @@ wariantach, a każdą odpowiedź porównuje się z trzecią, obliczoną w zwykł
 
 ## Pytania
 
-Dwie liczby to długość zapytania w słowach: nazwy, słowa kluczowe i wartości, bez nawiasów. Na stronie każdego pytania są oba zapytania i odpowiedź.
+Dwie liczby to długość zapytania w słowach. Na stronie każdego pytania są oba zapytania i odpowiedź.
 
 | Pytanie | MongoDB | Neo4j |
 |---|---|---|
@@ -30,24 +30,34 @@ Dwie liczby to długość zapytania w słowach: nazwy, słowa kluczowe i wartoś
 | 4. [Gdzie bossowie dają najwięcej dusz?](questions/04_souls_by_place/README.md) | **37** | 62 |
 | 5. [Jakie rodzaje obrażeń zadają ataki?](questions/05_damage_types/README.md) | 29 | **27** |
 | 6. [Ile jest przedmiotów każdego typu?](questions/06_items_by_type/README.md) | 19 | 19 |
-| 7. [Którzy bossowie dają ten przedmiot?](questions/07_who_gives_an_item/README.md) | **20** | 25 |
+| 7. [Którzy bossowie dają ten przedmiot?](questions/07_who_gives_an_item/README.md) | **20** | 26 |
 | 8. [Wszystko o jednym bossie](questions/08_boss_card/README.md) | **9** | 107 |
 | 9. [Nagrody bossa według sposobu zdobycia](questions/09_rewards_by_way/README.md) | **13** | 27 |
 | 10. [Gdzie jeszcze można znaleźć nagrody tego bossa?](questions/10_same_items_elsewhere/README.md) | 54 | **38** |
 | 11. [Jaka jest najkrótsza ścieżka między dwoma bossami?](questions/11_shortest_path/README.md) | 94 | **41** |
 | 12. [Do jakich miejsc można dojść przez wspólne przedmioty?](questions/12_reachable_places/README.md) | 47 | **26** |
 
+Słowo to nazwa, słowo kluczowe albo wartość. Nie liczą się nawiasy, komentarze i wiersze z parametrami ani widok `links` (44 słowa), którego
+MongoDB potrzebuje w pytaniach 11 i 12.
+
 Zapytanie w MongoDB jest krótsze, gdy odpowiedź jest już jednym dokumentem (8, 9), a w Neo4j, gdy odpowiedzią jest ścieżka (10, 11, 12). Pytania 2 i 4
 układają ranking miejsc, a Cypher nie ma do tego gotowej funkcji.
 
-Szybkość zmierzono na losowym grafie o 100 000 węzłów. Do trzech kroków od początku szybsze jest MongoDB, od czterech Neo4j, a przy sześciu krokach
-Neo4j potrzebuje 2,7 ms, MongoDB zaś 38 ms. Sposób pomiaru opisuje [`bench/`](bench/README.md).
+Wszystkie warianty sprawdzono w MongoDB 8.3.17 i Neo4j 2026.10.2.
+
+Szybkość zmierzono na losowym grafie o 100 000 węzłów i wyniki dotyczą tylko grafu tej wielkości. Do trzech kroków od początku `$graphLookup` jest
+szybszy niż Neo4j, przy czterech czasy są zbliżone, a od pięciu szybsze jest Neo4j. Przy sześciu krokach Neo4j potrzebuje 2,0 ms, MongoDB z jednym
+`find` na krok 5,2 ms, a `$graphLookup` 33 ms. Przy 1000 i 10 000 węzłów czasy dla czterech kroków też są zbliżone. Szczegóły są
+w [`bench/`](bench/README.md).
 
 ## Najdłuższa ścieżka
 
 Krok prowadzi od bossa do jego miejsca albo nagrody, a od przedmiotu do miejsca, w którym można go znaleźć. Połączone są wszystkie 325 par bossów.
 Połowę z nich (164) dzielą tylko dwa kroki, bo większość bossów daje ten sam przedmiot, Humanity. Najdalej od siebie są Crossbreed Priscilla i Gwyn:
 dzieli ich sześć kroków.
+
+Te ścieżki prowadzą tylko przez nagrody z listy przedmiotów. Pozostałe 43, głównie broń i zbroje, nie skróciłyby żadnej z nich, bo każdą daje
+tylko jeden boss. Graf pokazuje 100 ze 137 przedmiotów, a pozostałe 37 nie ma powiązania z żadnym bossem ani miejscem.
 
 <img src="docs/figures/graph.png" alt="Graf bossów, miejsc i przedmiotów. Podświetlone są wszystkie najkrótsze ścieżki od Crossbreed Priscilla do Gwyna" width="100%">
 
@@ -59,10 +69,12 @@ węzły, w których obie odległości dają w sumie sześć.
 | Błąd | Skutek | Teraz |
 |---|---|---|
 | teksty 15 przedmiotów przesunięte o jeden wiersz na liście źródłowej | 11 błędnych powiązań przedmiotów z miejscami, 11 brakujących | teksty wróciły na swoje miejsce |
-| miejsce wspomniane mimochodem uznane za miejsce przedmiotu | razem z przesunięciem błędnych było 27 ze 190 powiązań | każde powiązanie porównane z tekstem, jest ich 184 |
-| nierozpoznana pisownia, np. „Tomb of Giants” | brak kolejnych 10 powiązań | dodane warianty nazw |
+| miejsce wspomniane mimochodem uznane za miejsce przedmiotu | 15 błędnych powiązań | każde powiązanie porównane z tekstem |
+| nierozpoznana pisownia, np. „Tomb of Giants” | 1 błędne powiązanie, 10 brakujących | dodane warianty nazw |
 | `LIMIT 5` w rankingu z remisem | widać dwa z sześciu miejsc z 60 000 dusz | równe miejsca mają tę samą pozycję |
 | obrażenia „Normal” liczone osobno od fizycznych | 55 ataków fizycznych | 60 |
+
+Razem błędnych było 27 ze 190 powiązań przedmiotów z miejscami, a 21 brakowało. Teraz powiązań jest 184.
 
 Przesunięcie widać w jednej z odpowiedzi: Asylum Demon był połączony z Gaping Dragon przez klucz, który daje tylko ten drugi.
 Notatnik [`notebooks/tour.ipynb`](notebooks/tour.ipynb) prowadzi od tej odpowiedzi do przyczyny, a wszystkie liczby są
@@ -82,6 +94,9 @@ python -m soulsdb load
 python -m soulsdb compare
 python -m soulsdb ask 11 "Pinwheel" "Iron Golem"
 ```
+
+`load` i `pytest -m databases` usuwają wszystko z bazy Neo4j, z którą się łączą, oraz bazę `soulsdb` w MongoDB. Należy używać kontenerów
+z `docker-compose.yml`, a nie bazy z własnymi danymi.
 
 Porty są standardowe. Aby je zmienić, trzeba ustawić `MONGO_PORT`, `NEO4J_HTTP_PORT` i `NEO4J_BOLT_PORT` zarówno dla `docker compose`, jak i dla `python`.
 Polecenie `docker compose down -v` usuwa wszystko.

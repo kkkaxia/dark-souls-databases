@@ -1,7 +1,7 @@
-"""Reads JavaScript literals: objects, arrays, strings and numbers, written the way people type them in mongosh.
+"""Reads JavaScript literals: objects, arrays, strings and numbers.
 
-The questions for MongoDB are kept as mongosh code, and one of the two data sources is a JavaScript file.
-Nothing is executed, only literals and names passed in `names` are understood.
+The questions are kept as code that can be pasted into mongosh, and one of the two data sources is a JavaScript file.
+This module lets Python use both without running any JavaScript.
 """
 
 from __future__ import annotations
