@@ -1,3 +1,0 @@
--- P14_lokacje_osiagalne.cypher: 1 wierszy
- dwie_relacje  do_czterech_relacji
-           15                   19

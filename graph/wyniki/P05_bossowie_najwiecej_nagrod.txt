@@ -1,7 +1,0 @@
--- P05_bossowie_najwiecej_nagrod.cypher: 5 wierszy
-               boss  liczba                                         przedmioty
-      Gaping Dragon       3   [Blighttown Key, Homeward Bone, Twin Humanities]
-Great Grey Wolf Sif       3      [Homeward Bone, Humanity (Item), Soul of Sif]
-           Pinwheel       3 [Homeward Bone, Humanity (Item), Rite of Kindling]
-       Asylum Demon       2               [Big Pilgrim's Key, Humanity (Item)]
-       Bed of Chaos       2              [Bed of Chaos' Soul, Humanity (Item)]

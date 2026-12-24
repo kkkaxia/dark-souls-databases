@@ -1,0 +1,8 @@
+{
+  "params": {"boss": "Dark Sun Gwyndolin"},
+  "rows": [
+    {"how": "chest", "rewards": ["Brass Armor Set", "Sunlight Blade"]},
+    {"how": "defeat", "rewards": ["Soul of Gwyndolin"]},
+    {"how": "forge", "rewards": ["Darkmoon Bow", "Tin Darkmoon Catalyst"]}
+  ]
+}

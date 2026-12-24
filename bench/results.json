@@ -1,0 +1,153 @@
+{
+  "mongo": "8.3.17",
+  "neo4j": "2026.10.2",
+  "computer": "Darwin arm64, databases in Docker",
+  "mean_degree": 4,
+  "timed_calls": 50,
+  "rows": [
+    {
+      "nodes": 1000,
+      "steps": 1,
+      "found": 5,
+      "graph_lookup_ms": 0.32,
+      "find_ms": 0.29,
+      "neo4j_ms": 0.99
+    },
+    {
+      "nodes": 1000,
+      "steps": 2,
+      "found": 24,
+      "graph_lookup_ms": 0.38,
+      "find_ms": 0.52,
+      "neo4j_ms": 1.06
+    },
+    {
+      "nodes": 1000,
+      "steps": 3,
+      "found": 89,
+      "graph_lookup_ms": 0.46,
+      "find_ms": 0.86,
+      "neo4j_ms": 1.06
+    },
+    {
+      "nodes": 1000,
+      "steps": 4,
+      "found": 302,
+      "graph_lookup_ms": 0.81,
+      "find_ms": 1.29,
+      "neo4j_ms": 1.04
+    },
+    {
+      "nodes": 1000,
+      "steps": 5,
+      "found": 705,
+      "graph_lookup_ms": 1.66,
+      "find_ms": 2.82,
+      "neo4j_ms": 1.05
+    },
+    {
+      "nodes": 1000,
+      "steps": 6,
+      "found": 946,
+      "graph_lookup_ms": 2.2,
+      "find_ms": 4.93,
+      "neo4j_ms": 1.16
+    },
+    {
+      "nodes": 10000,
+      "steps": 1,
+      "found": 5,
+      "graph_lookup_ms": 0.33,
+      "find_ms": 0.25,
+      "neo4j_ms": 1.11
+    },
+    {
+      "nodes": 10000,
+      "steps": 2,
+      "found": 24,
+      "graph_lookup_ms": 0.4,
+      "find_ms": 0.6,
+      "neo4j_ms": 1.11
+    },
+    {
+      "nodes": 10000,
+      "steps": 3,
+      "found": 98,
+      "graph_lookup_ms": 0.61,
+      "find_ms": 1.13,
+      "neo4j_ms": 0.93
+    },
+    {
+      "nodes": 10000,
+      "steps": 4,
+      "found": 398,
+      "graph_lookup_ms": 1.13,
+      "find_ms": 1.41,
+      "neo4j_ms": 0.97
+    },
+    {
+      "nodes": 10000,
+      "steps": 5,
+      "found": 1491,
+      "graph_lookup_ms": 3.53,
+      "find_ms": 3.44,
+      "neo4j_ms": 1.23
+    },
+    {
+      "nodes": 10000,
+      "steps": 6,
+      "found": 4463,
+      "graph_lookup_ms": 18.33,
+      "find_ms": 5.28,
+      "neo4j_ms": 1.65
+    },
+    {
+      "nodes": 100000,
+      "steps": 1,
+      "found": 5,
+      "graph_lookup_ms": 0.3,
+      "find_ms": 0.25,
+      "neo4j_ms": 0.8
+    },
+    {
+      "nodes": 100000,
+      "steps": 2,
+      "found": 22,
+      "graph_lookup_ms": 0.34,
+      "find_ms": 0.48,
+      "neo4j_ms": 0.78
+    },
+    {
+      "nodes": 100000,
+      "steps": 3,
+      "found": 90,
+      "graph_lookup_ms": 0.47,
+      "find_ms": 0.79,
+      "neo4j_ms": 0.82
+    },
+    {
+      "nodes": 100000,
+      "steps": 4,
+      "found": 378,
+      "graph_lookup_ms": 1.05,
+      "find_ms": 1.22,
+      "neo4j_ms": 0.84
+    },
+    {
+      "nodes": 100000,
+      "steps": 5,
+      "found": 1458,
+      "graph_lookup_ms": 4.11,
+      "find_ms": 3.48,
+      "neo4j_ms": 1.25
+    },
+    {
+      "nodes": 100000,
+      "steps": 6,
+      "found": 5589,
+      "graph_lookup_ms": 33.45,
+      "find_ms": 5.19,
+      "neo4j_ms": 1.99
+    }
+  ]
+}

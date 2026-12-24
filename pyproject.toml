@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soulsdb"
+version = "1.0.0"
+description = "The same Dark Souls facts in MongoDB and Neo4j: twelve questions, three independent answers"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+  "matplotlib>=3.9",
+  "neo4j>=5.28",
+  "numpy>=2.0",
+  "pymongo>=4.10",
+]
+
+[project.optional-dependencies]
+dev = ["ipykernel>=6.29", "nbmake>=1.5", "pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+soulsdb = "soulsdb.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+soulsdb = ["fonts/*", "web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-m 'not databases'"
+markers = ["databases: needs running MongoDB and Neo4j"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

@@ -1,4 +1,0 @@
--- D02_lokacje_bez_przedmiotow.cypher: 2 wierszy
-                           lokacja
-Northern Undead Asylum (Revisited)
-                  Sanctuary Garden

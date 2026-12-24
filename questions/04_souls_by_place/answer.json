@@ -1,0 +1,14 @@
+{
+  "params": {"top": 5},
+  "rows": [
+    {"place": "Anor Londo", "souls": 90000, "bosses": 2, "rank": 1},
+    {"place": "Demon Ruins", "souls": 80000, "bosses": 3, "rank": 2},
+    {"place": "Kiln of the First Flame", "souls": 70000, "bosses": 1, "rank": 3},
+    {"place": "Chasm of the Abyss", "souls": 60000, "bosses": 1, "rank": 4},
+    {"place": "Lost Izalith", "souls": 60000, "bosses": 1, "rank": 4},
+    {"place": "Royal Wood", "souls": 60000, "bosses": 1, "rank": 4},
+    {"place": "The Abyss", "souls": 60000, "bosses": 1, "rank": 4},
+    {"place": "The Duke's Archives & Crystal Cave", "souls": 60000, "bosses": 1, "rank": 4},
+    {"place": "Tomb of the Giants", "souls": 60000, "bosses": 1, "rank": 4}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "params": {"hp": 5000},
+  "rows": [
+    {"boss": "Four Kings", "enemy": "The Four Kings", "hp": 9504},
+    {"boss": "Manus, Father of the Abyss", "enemy": "Manus, Father of the Abyss", "hp": 6665},
+    {"boss": "Demon Firesage", "enemy": "Demon Firesage", "hp": 5950},
+    {"boss": "Seath the Scaleless", "enemy": "Seath the Scaleless", "hp": 5525},
+    {"boss": "Black Dragon Kalameet", "enemy": "Black Dragon Kalameet", "hp": 5400},
+    {"boss": "Stray Demon", "enemy": "Stray Demon", "hp": 5350}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "params": {},
+  "rows": [
+    {"type": "Key", "items": 25},
+    {"type": "Soul", "items": 21},
+    {"type": "Consumable", "items": 20},
+    {"type": "Multiplayer Item", "items": 15},
+    {"type": "Upgrade Material", "items": 14},
+    {"type": "Miscellaneous", "items": 13},
+    {"type": "Ember", "items": 9},
+    {"type": "Key Bonfire Item", "items": 8},
+    {"type": "Projectile", "items": 7},
+    {"type": "Carving", "items": 5}
+  ]
+}

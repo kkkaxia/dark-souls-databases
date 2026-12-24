@@ -1,0 +1,10 @@
+{
+  "params": {"top": 5},
+  "rows": [
+    {"place": "The Duke's Archives & Crystal Cave", "items": 19, "bosses": 1, "rank": 1},
+    {"place": "Darkroot Garden", "items": 16, "bosses": 2, "rank": 2},
+    {"place": "Undead Burg", "items": 16, "bosses": 1, "rank": 2},
+    {"place": "Anor Londo", "items": 12, "bosses": 2, "rank": 4},
+    {"place": "Undead Parish", "items": 12, "bosses": 1, "rank": 4}
+  ]
+}

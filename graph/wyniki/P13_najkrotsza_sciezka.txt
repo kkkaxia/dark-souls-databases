@@ -1,3 +1,0 @@
--- P13_najkrotsza_sciezka.cypher: 1 wierszy
- dlugosc                                                                        wezly
-       4 [Chaos Flame Ember, Demon Ruins, Demon Titanite, Anor Londo, Sunlight Medal]

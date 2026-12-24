@@ -1,0 +1,13 @@
+{
+  "params": {"boss": "Gaping Dragon"},
+  "rows": [
+    {"boss": "Bed of Chaos", "place": "Lost Izalith", "items": ["Twin Humanities"]},
+    {"boss": "Capra Demon", "place": "Lower Undead Burg", "items": ["Twin Humanities"]},
+    {"boss": "Ceaseless Discharge", "place": "Demon Ruins", "items": ["Homeward Bone"]},
+    {"boss": "Centipede Demon", "place": "Demon Ruins", "items": ["Homeward Bone"]},
+    {"boss": "Demon Firesage", "place": "Demon Ruins", "items": ["Homeward Bone"]},
+    {"boss": "Great Grey Wolf Sif", "place": "Darkroot Garden", "items": ["Twin Humanities"]},
+    {"boss": "Manus, Father of the Abyss", "place": "Chasm of the Abyss", "items": ["Twin Humanities"]},
+    {"boss": "Moonlight Butterfly", "place": "Darkroot Garden", "items": ["Twin Humanities"]}
+  ]
+}

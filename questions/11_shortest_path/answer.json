@@ -1,0 +1,12 @@
+{
+  "params": {"start": "Crossbreed Priscilla", "end": "Gwyn, Lord of Cinder"},
+  "rows": [
+    {"step": 0, "names": ["Crossbreed Priscilla"]},
+    {"step": 1, "names": ["Painted World of Ariamis"]},
+    {"step": 2, "names": ["Dried Finger", "Egg Vermifuge", "Gold Coin", "Humanity", "Large Titanite Shard"]},
+    {"step": 3, "names": ["Anor Londo", "Chasm of the Abyss", "Darkroot Garden", "Oolacile Township Colosseum", "Royal Wood", "Sen's Fortress", "The Duke's Archives & Crystal Cave", "Tomb of the Giants", "Undead Burg", "Undead Parish"]},
+    {"step": 4, "names": ["Blue Titanite Chunk", "Titanite Chunk", "White Titanite Chunk"]},
+    {"step": 5, "names": ["Kiln of the First Flame"]},
+    {"step": 6, "names": ["Gwyn, Lord of Cinder"]}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "params": {"boss": "Bell Gargoyles"},
+  "rows": [
+    {"name": "Bell Gargoyles", "optional": false, "dlc": false, "place": {"name": "Undead Parish"}, "souls": {"ng": 10000, "ng_plus": 50000, "ng_plus_2": 50000}, "enemies": [{"name": "First Bell Gargoyle", "hp_ng": 999, "hp_ng_plus": 2499}, {"name": "Second Bell Gargoyle", "hp_ng": 480, "hp_ng_plus": 1200}], "attacks": [{"name": "Fire Breath (Flying)", "damage_types": ["fire"]}, {"name": "Fire Breath (Grounded)", "damage_types": ["fire"]}, {"name": "Halberd Slam", "damage_types": ["physical"]}, {"name": "Halberd Sweep", "damage_types": ["physical"]}, {"name": "Jumping Attack", "damage_types": ["physical"]}, {"name": "Tail Whip", "damage_types": ["physical"]}], "rewards": [{"how": "chance", "items": [{"name": "Gargoyle Halberd"}, {"name": "Gargoyle Helm"}, {"name": "Gargoyle's Shield"}]}, {"how": "defeat", "items": [{"name": "Twin Humanities"}]}, {"how": "tail", "items": [{"name": "Gargoyle Tail Axe"}]}]}
+  ]
+}

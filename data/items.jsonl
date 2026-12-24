@@ -1,0 +1,137 @@
+{"_id": "item_affidavit", "name": "Affidavit", "type": "Miscellaneous", "place_ids": [], "boss_ids": []}
+{"_id": "item_alluring_skull", "name": "Alluring Skull", "type": "Projectile", "place_ids": ["place_lower_undead_burg", "place_royal_wood", "place_undead_parish"], "boss_ids": []}
+{"_id": "item_annex_key", "name": "Annex Key", "type": "Key", "place_ids": ["place_painted_world_of_ariamis"], "boss_ids": []}
+{"_id": "item_archive_prison_extra_key", "name": "Archive Prison Extra Key", "type": "Key", "place_ids": ["place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_archive_tower_cell_key", "name": "Archive Tower Cell Key", "type": "Key", "place_ids": ["place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_archive_tower_giant_cell_key", "name": "Archive Tower Giant Cell Key", "type": "Key", "place_ids": ["place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_archive_tower_giant_door_key", "name": "Archive Tower Giant Door Key", "type": "Key", "place_ids": [], "boss_ids": []}
+{"_id": "item_armor_smithbox", "name": "Armor Smithbox", "type": "Key Bonfire Item", "place_ids": [], "boss_ids": []}
+{"_id": "item_basement_key", "name": "Basement Key", "type": "Key", "place_ids": ["place_undead_parish"], "boss_ids": []}
+{"_id": "item_bed_of_chaos_soul", "name": "Bed of Chaos' Soul", "type": "Key Bonfire Item", "place_ids": [], "boss_ids": ["boss_bed_of_chaos"]}
+{"_id": "item_big_pilgrims_key", "name": "Big Pilgrim's Key", "type": "Key", "place_ids": ["place_northern_undead_asylum", "place_northern_undead_asylum_revisited"], "boss_ids": ["boss_asylum_demon"]}
+{"_id": "item_binoculars", "name": "Binoculars", "type": "Miscellaneous", "place_ids": [], "boss_ids": []}
+{"_id": "item_black_eye_orb", "name": "Black Eye Orb", "type": "Miscellaneous", "place_ids": [], "boss_ids": []}
+{"_id": "item_black_firebomb", "name": "Black Firebomb", "type": "Projectile", "place_ids": ["place_royal_wood", "place_sens_fortress", "place_undead_burg"], "boss_ids": []}
+{"_id": "item_black_separation_crystal", "name": "Black Separation Crystal", "type": "Miscellaneous", "place_ids": [], "boss_ids": []}
+{"_id": "item_blighttown_key", "name": "Blighttown Key", "type": "Key", "place_ids": [], "boss_ids": ["boss_gaping_dragon"]}
+{"_id": "item_bloodred_moss_clump", "name": "Bloodred Moss Clump", "type": "Consumable", "place_ids": ["place_darkroot_garden"], "boss_ids": []}
+{"_id": "item_blooming_purple_moss_clump", "name": "Blooming Purple Moss Clump", "type": "Consumable", "place_ids": [], "boss_ids": []}
+{"_id": "item_blue_eye_orb", "name": "Blue Eye Orb", "type": "Multiplayer Item", "place_ids": [], "boss_ids": []}
+{"_id": "item_blue_titanite_chunk", "name": "Blue Titanite Chunk", "type": "Upgrade Material", "place_ids": ["place_kiln_of_the_first_flame", "place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_blue_titanite_slab", "name": "Blue Titanite Slab", "type": "Upgrade Material", "place_ids": ["place_royal_wood", "place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_book_of_the_guilty", "name": "Book of the Guilty", "type": "Multiplayer Item", "place_ids": [], "boss_ids": []}
+{"_id": "item_bottomless_box", "name": "Bottomless Box", "type": "Key Bonfire Item", "place_ids": ["place_the_depths", "place_undead_burg"], "boss_ids": []}
+{"_id": "item_broken_pendant", "name": "Broken Pendant", "type": "Key", "place_ids": ["place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_cage_key", "name": "Cage Key", "type": "Key", "place_ids": [], "boss_ids": []}
+{"_id": "item_chaos_flame_ember", "name": "Chaos Flame Ember", "type": "Ember", "place_ids": ["place_demon_ruins"], "boss_ids": []}
+{"_id": "item_charcoal_pine_resin", "name": "Charcoal Pine Resin", "type": "Consumable", "place_ids": [], "boss_ids": []}
+{"_id": "item_copper_coin", "name": "Copper Coin", "type": "Miscellaneous", "place_ids": [], "boss_ids": []}
+{"_id": "item_core_of_an_iron_golem", "name": "Core of an Iron Golem", "type": "Consumable", "place_ids": [], "boss_ids": ["boss_iron_golem"]}
+{"_id": "item_cracked_red_eye_orb", "name": "Cracked Red Eye Orb", "type": "Multiplayer Item", "place_ids": [], "boss_ids": []}
+{"_id": "item_crest_key", "name": "Crest Key", "type": "Key", "place_ids": ["place_oolacile_township_colosseum"], "boss_ids": []}
+{"_id": "item_crest_of_artorias", "name": "Crest of Artorias", "type": "Key", "place_ids": [], "boss_ids": []}
+{"_id": "item_crystal_ember", "name": "Crystal Ember", "type": "Ember", "place_ids": ["place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_dark_ember", "name": "Dark Ember", "type": "Ember", "place_ids": ["place_painted_world_of_ariamis"], "boss_ids": []}
+{"_id": "item_darksign", "name": "Darksign", "type": "Miscellaneous", "place_ids": [], "boss_ids": []}
+{"_id": "item_demon_titanite", "name": "Demon Titanite", "type": "Upgrade Material", "place_ids": ["place_anor_londo", "place_lost_izalith"], "boss_ids": []}
+{"_id": "item_divine_blessing", "name": "Divine Blessing", "type": "Consumable", "place_ids": ["place_anor_londo", "place_lost_izalith", "place_sens_fortress"], "boss_ids": []}
+{"_id": "item_divine_ember", "name": "Divine Ember", "type": "Ember", "place_ids": ["place_darkroot_garden"], "boss_ids": []}
+{"_id": "item_dragon_eye", "name": "Dragon Eye", "type": "Multiplayer Item", "place_ids": [], "boss_ids": []}
+{"_id": "item_dragon_head_stone", "name": "Dragon Head Stone", "type": "Miscellaneous", "place_ids": [], "boss_ids": []}
+{"_id": "item_dragon_scale", "name": "Dragon Scale", "type": "Upgrade Material", "place_ids": ["place_painted_world_of_ariamis"], "boss_ids": []}
+{"_id": "item_dragon_torso_stone", "name": "Dragon Torso Stone", "type": "Miscellaneous", "place_ids": [], "boss_ids": []}
+{"_id": "item_dried_finger", "name": "Dried Finger", "type": "Multiplayer Item", "place_ids": ["place_painted_world_of_ariamis", "place_undead_burg"], "boss_ids": []}
+{"_id": "item_dung_pie", "name": "Dung Pie", "type": "Projectile", "place_ids": ["place_lower_undead_burg", "place_oolacile_township_colosseum"], "boss_ids": []}
+{"_id": "item_dungeon_cell_key", "name": "Dungeon Cell Key", "type": "Key", "place_ids": [], "boss_ids": []}
+{"_id": "item_egg_vermifuge", "name": "Egg Vermifuge", "type": "Consumable", "place_ids": ["place_darkroot_garden", "place_demon_ruins", "place_painted_world_of_ariamis", "place_quelaags_domain"], "boss_ids": []}
+{"_id": "item_elizabeths_mushroom", "name": "Elizabeth's Mushroom", "type": "Consumable", "place_ids": ["place_royal_wood"], "boss_ids": []}
+{"_id": "item_enchanted_ember", "name": "Enchanted Ember", "type": "Ember", "place_ids": ["place_darkroot_garden"], "boss_ids": []}
+{"_id": "item_estus_flask", "name": "Estus Flask", "type": "Consumable", "place_ids": ["place_northern_undead_asylum", "place_northern_undead_asylum_revisited"], "boss_ids": []}
+{"_id": "item_eye_of_death", "name": "Eye of Death", "type": "Multiplayer Item", "place_ids": ["place_the_catacombs", "place_tomb_of_the_giants"], "boss_ids": []}
+{"_id": "item_fire_keeper_soul", "name": "Fire Keeper Soul", "type": "Consumable", "place_ids": ["place_anor_londo", "place_the_dukes_archives_and_crystal_cave", "place_undead_parish"], "boss_ids": []}
+{"_id": "item_firebomb", "name": "Firebomb", "type": "Projectile", "place_ids": [], "boss_ids": []}
+{"_id": "item_gold_coin", "name": "Gold Coin", "type": "Miscellaneous", "place_ids": ["place_anor_londo", "place_painted_world_of_ariamis", "place_royal_wood"], "boss_ids": []}
+{"_id": "item_gold_pine_resin", "name": "Gold Pine Resin", "type": "Consumable", "place_ids": ["place_darkroot_garden", "place_undead_burg"], "boss_ids": []}
+{"_id": "item_gravelord_nitos_soul", "name": "Gravelord Nito's Soul", "type": "Key Bonfire Item", "place_ids": [], "boss_ids": ["boss_gravelord_nito"]}
+{"_id": "item_green_blossom", "name": "Green Blossom", "type": "Consumable", "place_ids": ["place_darkroot_garden"], "boss_ids": []}
+{"_id": "item_green_titanite_shard", "name": "Green Titanite Shard", "type": "Upgrade Material", "place_ids": ["place_chasm_of_the_abyss", "place_demon_ruins", "place_oolacile_township_colosseum", "place_the_catacombs", "place_the_depths"], "boss_ids": []}
+{"_id": "item_guardian_soul", "name": "Guardian Soul", "type": "Soul", "place_ids": [], "boss_ids": ["boss_sanctuary_guardian"]}
+{"_id": "item_hello_carving", "name": "Hello Carving", "type": "Carving", "place_ids": [], "boss_ids": []}
+{"_id": "item_help_me_carving", "name": "Help Me! Carving", "type": "Carving", "place_ids": ["place_chasm_of_the_abyss"], "boss_ids": []}
+{"_id": "item_homeward_bone", "name": "Homeward Bone", "type": "Consumable", "place_ids": ["place_demon_ruins"], "boss_ids": ["boss_capra_demon", "boss_ceaseless_discharge", "boss_centipede_demon", "boss_gaping_dragon", "boss_great_grey_wolf_sif", "boss_pinwheel", "boss_taurus_demon"]}
+{"_id": "item_humanity", "name": "Humanity", "type": "Consumable", "place_ids": ["place_chasm_of_the_abyss", "place_painted_world_of_ariamis", "place_the_depths", "place_the_dukes_archives_and_crystal_cave", "place_tomb_of_the_giants", "place_undead_burg", "place_undead_parish"], "boss_ids": ["boss_asylum_demon", "boss_bed_of_chaos", "boss_capra_demon", "boss_ceaseless_discharge", "boss_centipede_demon", "boss_demon_firesage", "boss_four_kings", "boss_gravelord_nito", "boss_great_grey_wolf_sif", "boss_iron_golem", "boss_knight_artorias", "boss_manus_father_of_the_abyss", "boss_moonlight_butterfly", "boss_pinwheel", "boss_sanctuary_guardian", "boss_seath_the_scaleless", "boss_stray_demon", "boss_taurus_demon"]}
+{"_id": "item_im_sorry_carving", "name": "I'm Sorry Carving", "type": "Carving", "place_ids": ["place_oolacile_township_colosseum"], "boss_ids": []}
+{"_id": "item_indictment", "name": "Indictment", "type": "Multiplayer Item", "place_ids": [], "boss_ids": []}
+{"_id": "item_key_to_depths", "name": "Key to Depths", "type": "Key", "place_ids": ["place_lower_undead_burg"], "boss_ids": ["boss_capra_demon"]}
+{"_id": "item_key_to_new_londo_ruins", "name": "Key to New Londo Ruins", "type": "Key", "place_ids": [], "boss_ids": []}
+{"_id": "item_key_to_the_seal", "name": "Key to the Seal", "type": "Key", "place_ids": [], "boss_ids": []}
+{"_id": "item_large_divine_ember", "name": "Large Divine Ember", "type": "Ember", "place_ids": ["place_tomb_of_the_giants"], "boss_ids": []}
+{"_id": "item_large_flame_ember", "name": "Large Flame Ember", "type": "Ember", "place_ids": ["place_demon_ruins"], "boss_ids": []}
+{"_id": "item_large_magic_ember", "name": "Large Magic Ember", "type": "Ember", "place_ids": ["place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_large_soul_of_a_brave_warrior", "name": "Large Soul of a Brave Warrior", "type": "Soul", "place_ids": ["place_darkroot_garden", "place_sens_fortress", "place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_large_soul_of_a_lost_undead", "name": "Large Soul of a Lost Undead", "type": "Soul", "place_ids": ["place_lower_undead_burg", "place_undead_burg", "place_undead_parish"], "boss_ids": []}
+{"_id": "item_large_soul_of_a_nameless_soldier", "name": "Large Soul of a Nameless Soldier", "type": "Soul", "place_ids": ["place_darkroot_garden", "place_the_catacombs", "place_the_depths", "place_undead_parish"], "boss_ids": []}
+{"_id": "item_large_soul_of_a_proud_knight", "name": "Large Soul of a Proud Knight", "type": "Soul", "place_ids": ["place_demon_ruins", "place_sens_fortress"], "boss_ids": []}
+{"_id": "item_large_titanite_shard", "name": "Large Titanite Shard", "type": "Upgrade Material", "place_ids": ["place_anor_londo", "place_oolacile_township_colosseum", "place_painted_world_of_ariamis", "place_sens_fortress", "place_the_depths"], "boss_ids": []}
+{"_id": "item_lloyds_talisman", "name": "Lloyd's Talisman", "type": "Projectile", "place_ids": ["place_royal_wood", "place_undead_burg"], "boss_ids": []}
+{"_id": "item_master_key", "name": "Master Key", "type": "Key", "place_ids": [], "boss_ids": []}
+{"_id": "item_mystery_key", "name": "Mystery Key", "type": "Key", "place_ids": ["place_undead_parish"], "boss_ids": []}
+{"_id": "item_orange_guidance_soapstone", "name": "Orange Guidance Soapstone", "type": "Multiplayer Item", "place_ids": [], "boss_ids": []}
+{"_id": "item_peculiar_doll", "name": "Peculiar Doll", "type": "Key", "place_ids": ["place_northern_undead_asylum_revisited"], "boss_ids": []}
+{"_id": "item_pendant", "name": "Pendant", "type": "Miscellaneous", "place_ids": ["place_undead_parish"], "boss_ids": []}
+{"_id": "item_poison_throwing_knife", "name": "Poison Throwing Knife", "type": "Projectile", "place_ids": ["place_lower_undead_burg"], "boss_ids": []}
+{"_id": "item_prism_stone", "name": "Prism Stone", "type": "Consumable", "place_ids": ["place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_purging_stone", "name": "Purging Stone", "type": "Consumable", "place_ids": ["place_lower_undead_burg", "place_the_dukes_archives_and_crystal_cave", "place_undead_parish"], "boss_ids": []}
+{"_id": "item_purple_cowards_crystal", "name": "Purple Coward's Crystal", "type": "Multiplayer Item", "place_ids": [], "boss_ids": []}
+{"_id": "item_purple_moss_clump", "name": "Purple Moss Clump", "type": "Consumable", "place_ids": ["place_darkroot_garden", "place_royal_wood"], "boss_ids": []}
+{"_id": "item_red_eye_orb", "name": "Red Eye Orb", "type": "Multiplayer Item", "place_ids": [], "boss_ids": []}
+{"_id": "item_red_sign_soapstone", "name": "Red Sign Soapstone", "type": "Multiplayer Item", "place_ids": ["place_painted_world_of_ariamis"], "boss_ids": []}
+{"_id": "item_red_titanite_chunk", "name": "Red Titanite Chunk", "type": "Upgrade Material", "place_ids": ["place_lost_izalith"], "boss_ids": []}
+{"_id": "item_red_titanite_slab", "name": "Red Titanite Slab", "type": "Upgrade Material", "place_ids": ["place_lost_izalith"], "boss_ids": []}
+{"_id": "item_repair_powder", "name": "Repair Powder", "type": "Consumable", "place_ids": ["place_undead_burg"], "boss_ids": []}
+{"_id": "item_repairbox", "name": "Repairbox", "type": "Key Bonfire Item", "place_ids": [], "boss_ids": []}
+{"_id": "item_residence_key", "name": "Residence Key", "type": "Key", "place_ids": [], "boss_ids": []}
+{"_id": "item_rite_of_kindling", "name": "Rite of Kindling", "type": "Key Bonfire Item", "place_ids": ["place_the_catacombs"], "boss_ids": ["boss_pinwheel"]}
+{"_id": "item_rotten_pine_resin", "name": "Rotten Pine Resin", "type": "Consumable", "place_ids": [], "boss_ids": []}
+{"_id": "item_rubbish", "name": "Rubbish", "type": "Miscellaneous", "place_ids": ["place_oolacile_township_colosseum", "place_undead_burg"], "boss_ids": []}
+{"_id": "item_servant_roster", "name": "Servant Roster", "type": "Multiplayer Item", "place_ids": [], "boss_ids": []}
+{"_id": "item_sewer_chamber_key", "name": "Sewer Chamber Key", "type": "Key", "place_ids": ["place_the_depths"], "boss_ids": []}
+{"_id": "item_silver_coin", "name": "Silver Coin", "type": "Miscellaneous", "place_ids": ["place_anor_londo", "place_oolacile_township_colosseum", "place_sens_fortress", "place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_silver_pendant", "name": "Silver Pendant", "type": "Miscellaneous", "place_ids": ["place_oolacile_township_colosseum"], "boss_ids": []}
+{"_id": "item_soul_of_a_brave_warrior", "name": "Soul of a Brave Warrior", "type": "Soul", "place_ids": ["place_darkroot_garden", "place_demon_ruins", "place_sens_fortress", "place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_soul_of_a_great_hero", "name": "Soul of a Great Hero", "type": "Soul", "place_ids": ["place_lost_izalith", "place_the_dukes_archives_and_crystal_cave"], "boss_ids": []}
+{"_id": "item_soul_of_a_hero", "name": "Soul of a Hero", "type": "Soul", "place_ids": ["place_anor_londo", "place_lost_izalith", "place_sens_fortress", "place_the_dukes_archives_and_crystal_cave", "place_tomb_of_the_giants"], "boss_ids": []}
+{"_id": "item_soul_of_a_lost_undead", "name": "Soul of a Lost Undead", "type": "Soul", "place_ids": ["place_northern_undead_asylum", "place_undead_burg"], "boss_ids": []}
+{"_id": "item_soul_of_a_nameless_soldier", "name": "Soul of a Nameless Soldier", "type": "Soul", "place_ids": ["place_the_depths", "place_undead_burg"], "boss_ids": []}
+{"_id": "item_soul_of_a_proud_knight", "name": "Soul of a Proud Knight", "type": "Soul", "place_ids": ["place_darkroot_garden", "place_demon_ruins", "place_the_catacombs"], "boss_ids": []}
+{"_id": "item_soul_of_artorias", "name": "Soul of Artorias", "type": "Soul", "place_ids": [], "boss_ids": ["boss_knight_artorias"]}
+{"_id": "item_soul_of_gwyn_lord_of_cinder", "name": "Soul of Gwyn, Lord of Cinder", "type": "Soul", "place_ids": [], "boss_ids": ["boss_gwyn_lord_of_cinder"]}
+{"_id": "item_soul_of_gwyndolin", "name": "Soul of Gwyndolin", "type": "Soul", "place_ids": [], "boss_ids": ["boss_dark_sun_gwyndolin"]}
+{"_id": "item_soul_of_manus", "name": "Soul of Manus", "type": "Soul", "place_ids": [], "boss_ids": ["boss_manus_father_of_the_abyss"]}
+{"_id": "item_soul_of_ornstein", "name": "Soul of Ornstein", "type": "Soul", "place_ids": [], "boss_ids": ["boss_dragon_slayer_ornstein_and_executioner_smough"]}
+{"_id": "item_soul_of_priscilla", "name": "Soul of Priscilla", "type": "Soul", "place_ids": [], "boss_ids": ["boss_crossbreed_priscilla"]}
+{"_id": "item_soul_of_quelaag", "name": "Soul of Quelaag", "type": "Soul", "place_ids": [], "boss_ids": ["boss_chaos_witch_quelaag"]}
+{"_id": "item_soul_of_seath_the_scaleless", "name": "Soul of Seath the Scaleless", "type": "Key Bonfire Item", "place_ids": [], "boss_ids": ["boss_seath_the_scaleless"]}
+{"_id": "item_soul_of_sif", "name": "Soul of Sif", "type": "Soul", "place_ids": [], "boss_ids": ["boss_great_grey_wolf_sif"]}
+{"_id": "item_soul_of_smough", "name": "Soul of Smough", "type": "Soul", "place_ids": [], "boss_ids": ["boss_dragon_slayer_ornstein_and_executioner_smough"]}
+{"_id": "item_soul_of_the_four_kings", "name": "Soul of the Four Kings", "type": "Key Bonfire Item", "place_ids": [], "boss_ids": ["boss_four_kings"]}
+{"_id": "item_soul_of_the_moonlight_butterfly", "name": "Soul of the Moonlight Butterfly", "type": "Soul", "place_ids": ["place_darkroot_garden"], "boss_ids": ["boss_moonlight_butterfly"]}
+{"_id": "item_souvenir_of_reprisal", "name": "Souvenir of Reprisal", "type": "Multiplayer Item", "place_ids": ["place_anor_londo"], "boss_ids": []}
+{"_id": "item_sunlight_medal", "name": "Sunlight Medal", "type": "Multiplayer Item", "place_ids": ["place_anor_londo", "place_lost_izalith"], "boss_ids": []}
+{"_id": "item_thank_you_carving", "name": "Thank You Carving", "type": "Carving", "place_ids": [], "boss_ids": []}
+{"_id": "item_throwing_knife", "name": "Throwing Knife", "type": "Projectile", "place_ids": ["place_anor_londo"], "boss_ids": []}
+{"_id": "item_titanite_chunk", "name": "Titanite Chunk", "type": "Upgrade Material", "place_ids": ["place_anor_londo", "place_chasm_of_the_abyss", "place_darkroot_garden", "place_kiln_of_the_first_flame", "place_lost_izalith", "place_oolacile_township_colosseum", "place_royal_wood", "place_sens_fortress", "place_the_catacombs", "place_the_dukes_archives_and_crystal_cave", "place_tomb_of_the_giants", "place_undead_burg", "place_undead_parish"], "boss_ids": []}
+{"_id": "item_titanite_shard", "name": "Titanite Shard", "type": "Upgrade Material", "place_ids": ["place_northern_undead_asylum_revisited", "place_sens_fortress", "place_undead_burg", "place_undead_parish"], "boss_ids": []}
+{"_id": "item_titanite_slab", "name": "Titanite Slab", "type": "Upgrade Material", "place_ids": ["place_royal_wood"], "boss_ids": ["boss_black_dragon_kalameet", "boss_stray_demon"]}
+{"_id": "item_transient_curse", "name": "Transient Curse", "type": "Consumable", "place_ids": [], "boss_ids": []}
+{"_id": "item_twin_humanities", "name": "Twin Humanities", "type": "Consumable", "place_ids": ["place_chasm_of_the_abyss", "place_darkroot_garden", "place_lost_izalith", "place_lower_undead_burg"], "boss_ids": ["boss_bell_gargoyles", "boss_chaos_witch_quelaag", "boss_gaping_dragon"]}
+{"_id": "item_twinkling_titanite", "name": "Twinkling Titanite", "type": "Upgrade Material", "place_ids": ["place_anor_londo", "place_chasm_of_the_abyss", "place_darkroot_garden", "place_lost_izalith", "place_oolacile_township_colosseum", "place_royal_wood", "place_the_catacombs", "place_the_dukes_archives_and_crystal_cave", "place_tomb_of_the_giants", "place_undead_burg"], "boss_ids": []}
+{"_id": "item_undead_asylum_f2_east_key", "name": "Undead Asylum F2 East Key", "type": "Key", "place_ids": ["place_northern_undead_asylum"], "boss_ids": []}
+{"_id": "item_undead_asylum_f2_west_key", "name": "Undead Asylum F2 West Key", "type": "Key", "place_ids": [], "boss_ids": []}
+{"_id": "item_very_good_carving", "name": "Very Good Carving", "type": "Carving", "place_ids": ["place_oolacile_township_colosseum"], "boss_ids": []}
+{"_id": "item_very_large_ember", "name": "Very Large Ember", "type": "Ember", "place_ids": [], "boss_ids": []}
+{"_id": "item_watchtower_basement_key", "name": "Watchtower Basement Key", "type": "Key", "place_ids": ["place_darkroot_garden"], "boss_ids": []}
+{"_id": "item_weapon_smithbox", "name": "Weapon Smithbox", "type": "Key", "place_ids": [], "boss_ids": []}
+{"_id": "item_white_sign_soapstone", "name": "White Sign Soapstone", "type": "Multiplayer Item", "place_ids": ["place_undead_burg"], "boss_ids": []}
+{"_id": "item_white_titanite_chunk", "name": "White Titanite Chunk", "type": "Upgrade Material", "place_ids": ["place_kiln_of_the_first_flame", "place_lost_izalith", "place_northern_undead_asylum", "place_the_catacombs", "place_tomb_of_the_giants", "place_undead_burg", "place_undead_parish"], "boss_ids": []}
+{"_id": "item_white_titanite_slab", "name": "White Titanite Slab", "type": "Upgrade Material", "place_ids": ["place_chasm_of_the_abyss", "place_tomb_of_the_giants"], "boss_ids": []}
