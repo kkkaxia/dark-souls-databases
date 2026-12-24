@@ -1,5 +1,7 @@
 """The files in data/ agree with each other, and the rules that made them work on small examples."""
 
+import csv
+import hashlib
 import json
 
 import pytest
@@ -27,18 +29,43 @@ def test_every_link_is_stored_the_same_on_both_sides(data):
     }
 
 
+def test_collections_are_the_ones_the_build_wrote():
+    for line in (DATA / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+        checksum, name = line.split()
+        text = (DATA / name).read_text(encoding="utf-8")
+        assert hashlib.sha256(text.encode()).hexdigest() == checksum, name
+
+
 def test_only_facts_are_published(data):
     assert {key for item in data.items for key in item} == {"_id", "name", "type", "place_ids", "boss_ids"}
     longest = max(len(line) for name in ("items", "places") for line in (DATA / f"{name}.jsonl").open(encoding="utf-8"))
     assert longest < 2000
 
 
-def test_quality_of_the_submitted_links():
+def read_links(name):
+    with (DATA / name).open(encoding="utf-8", newline="") as file:
+        return {(row["item"], row["place"]) for row in csv.DictReader(file)}
+
+
+def test_quality_of_the_submitted_links(data):
+    """The numbers of link_quality.json that can be counted again without the two sources."""
     report = json.loads((DATA / "link_quality.json").read_text(encoding="utf-8"))
-    submitted = report["submitted"]
-    assert (submitted["links"], submitted["right"], submitted["wrong"], submitted["missed"]) == (190, 163, 27, 21)
-    assert report["submitted wrong links on shifted rows"] == 11
-    assert report["rule on shifted rows"]["missed"] == 11  # the other 10 were missing because of spelling
+    submitted, corrections = read_links("submitted_links.csv"), read_links("link_corrections.csv")
+    checked = {(item["_id"], place) for item in data.items for place in item["place_ids"]}
+    assert report["submitted"] == quality(submitted, checked)
+    assert report["rule on repaired rows"] == quality(checked | corrections, checked)
+    assert report["corrections"] == len(corrections) == 16
+    for row in (report[name] for name in ("submitted", "rule on shifted rows", "rule on repaired rows")):
+        assert row["right"] + row["wrong"] == row["links"]
+        assert row["right"] + row["missed"] == len(checked)
+        assert row["precision"] == round(row["right"] / row["links"], 3)
+        assert row["recall"] == round(row["right"] / len(checked), 3)
+    causes = report["submitted wrong links"]
+    assert causes == {"shifted rows": 11, "place mentioned in passing": 15, "spelling": 1}
+    assert causes["place mentioned in passing"] == len(submitted & corrections)
+    assert sum(causes.values()) == len(submitted - checked)
+    assert report["submitted missed links"] == {"shifted rows": 11, "spelling": 10}
+    assert sum(report["submitted missed links"].values()) == len(checked - submitted)
 
 
 def test_quality_counts():

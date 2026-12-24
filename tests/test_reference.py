@@ -48,10 +48,23 @@ def test_priscilla_and_gwyn_are_farthest_apart(data):
 
 
 def test_all_bosses_are_connected_and_half_of_the_pairs_are_two_steps_apart(data):
-    paths = [question(11).expected(data, pair) for pair in question(11).variants(data)]
+    pairs = [pair for pair in question(11).variants(data) if pair["start"] < pair["end"]]
+    paths = [question(11).expected(data, pair) for pair in pairs]
     assert len(paths) == 325
     assert all(paths)
     assert sum(len(path) == 3 for path in paths) == 164
+
+
+def test_rewards_outside_the_item_list_would_not_make_a_path_shorter(data):
+    listed = {item["name"] for item in data.items}
+    others = [r["name"] for b in data.bosses for r in {r["name"]: r for w in b["rewards"] for r in w["items"]}.values()]
+    others = [name for name in others if name not in listed]
+    assert len(others) == len(set(others)) == 43  # so each of them is given by one boss
+
+
+def test_unknown_hit_points_are_not_an_answer(data):
+    enemies = [enemy for boss in data.bosses for enemy in boss["enemies"]]
+    assert len(reference.strong_enemies(data, hp=0)) == sum("hp_ng" in enemy for enemy in enemies) == len(enemies) - 1
 
 
 def test_limit_five_hid_four_places_with_60000_souls(data):

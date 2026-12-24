@@ -32,8 +32,15 @@ def test_everything_is_loaded(databases):
 @pytest.mark.databases
 def test_all_answers_agree(databases, data):
     result = compare(data, *databases[:2], all_questions())
-    assert result["asked"] == 657
+    assert result["asked"] == 1027
     assert result["different"] == 0
+
+
+@pytest.mark.databases
+def test_rewards_outside_the_item_list_are_found_in_both_databases(databases):
+    expected = [{"boss": "Bell Gargoyles", "place": "Undead Parish", "how": "chance"}]
+    for database in databases[:2]:
+        assert database.ask(question(7), {"item": "Gargoyle Helm"}) == expected
 
 
 @pytest.mark.databases
