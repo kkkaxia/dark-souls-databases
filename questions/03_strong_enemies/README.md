@@ -41,6 +41,6 @@ ORDER BY hp DESC, enemy
 | Black Dragon Kalameet | Black Dragon Kalameet | 5,400 |
 | Stray Demon | Stray Demon | 5,350 |
 
-Asked with 27 different values, both databases gave the same answers as plain Python.
+Asked with 29 different values, both databases gave the same answers as plain Python.
 
 [All questions](../../README.md#questions)

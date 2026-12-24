@@ -1,7 +1,7 @@
 {
   "mongo": "8.3.17",
   "neo4j": "2026.10.2",
-  "asked": 657,
+  "asked": 1027,
   "different": 0,
   "questions": {
     "01_items_of_a_place": {
@@ -19,9 +19,9 @@
       "cypher_words": 61
     },
     "03_strong_enemies": {
-      "asked": 27,
-      "mongo_same": 27,
-      "neo4j_same": 27,
+      "asked": 29,
+      "mongo_same": 29,
+      "neo4j_same": 29,
       "mongo_words": 21,
       "cypher_words": 24
     },
@@ -47,11 +47,11 @@
       "cypher_words": 19
     },
     "07_who_gives_an_item": {
-      "asked": 137,
-      "mongo_same": 137,
-      "neo4j_same": 137,
+      "asked": 180,
+      "mongo_same": 180,
+      "neo4j_same": 180,
       "mongo_words": 20,
-      "cypher_words": 25
+      "cypher_words": 26
     },
     "08_boss_card": {
       "asked": 26,
@@ -75,9 +75,9 @@
       "cypher_words": 38
     },
     "11_shortest_path": {
-      "asked": 325,
-      "mongo_same": 325,
-      "neo4j_same": 325,
+      "asked": 650,
+      "mongo_same": 650,
+      "neo4j_same": 650,
       "mongo_words": 94,
       "cypher_words": 41
     },

@@ -5,7 +5,7 @@ from the start.
 
 Cypher has `ALL SHORTEST`. MongoDB has `$graphLookup`, which returns distances but no paths. The query therefore searches from both
 ends: a node is on a shortest path when its two distances add up to the smallest sum. `$graphLookup` follows a single field of a single collection,
-so it needs the view `links` from [`mongo/schema.js`](../../mongo/schema.js), which is not counted in the length of the query.
+so it needs the view `links` from [`mongo/schema.js`](../../mongo/schema.js), which is not counted in the length of the query (44 words).
 
 ## MongoDB
 
@@ -76,6 +76,6 @@ ORDER BY step
 | 5 | Kiln of the First Flame |
 | 6 | Gwyn, Lord of Cinder |
 
-Asked for all 325 pairs of bosses, both databases gave the same answers as plain Python.
+Asked for all 325 pairs of bosses in both directions, both databases gave the same answers as plain Python.
 
 [All questions](../../README.md#questions)

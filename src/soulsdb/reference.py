@@ -26,7 +26,7 @@ def strong_enemies(data: Dataset, hp: int) -> Rows:
         {"boss": b["name"], "enemy": e["name"], "hp": e["hp_ng"]}
         for b in data.bosses
         for e in b["enemies"]
-        if e.get("hp_ng", 0) >= hp
+        if "hp_ng" in e and e["hp_ng"] >= hp
     ]
     return sorted(rows, key=lambda row: (-row["hp"], row["enemy"]))
 

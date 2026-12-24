@@ -25,6 +25,10 @@ class Dataset:
     def names(self) -> dict[str, str]:
         return {d["_id"]: d["name"] for d in (*self.items, *self.bosses, *self.places)}
 
+    def rewards(self) -> set[str]:
+        """Names of everything a boss gives, also weapons, armour and rings that are not in the item list."""
+        return {reward["name"] for boss in self.bosses for way in boss["rewards"] for reward in way["items"]}
+
     def with_item_places(self, links: Iterable[Link]) -> Dataset:
         """The same data with another list of links between items and places."""
         places_of, items_of = defaultdict(set), defaultdict(set)

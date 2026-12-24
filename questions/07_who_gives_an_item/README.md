@@ -2,6 +2,8 @@
 
 How a reward is obtained is a property of the relationship `GIVES` in Neo4j. In MongoDB it is a field of the group that holds the reward.
 
+43 rewards, mostly weapons and armour, are not in the item list. In Neo4j they have the label `Gear`, so the query names both labels.
+
 ## MongoDB
 
 20 words, [`mongo.js`](mongo.js)
@@ -19,10 +21,10 @@ db.bosses.aggregate([
 
 ## Neo4j
 
-25 words, [`neo4j.cypher`](neo4j.cypher)
+26 words, [`neo4j.cypher`](neo4j.cypher)
 
 ```cypher
-MATCH (:Item {name: $item})<-[g:GIVES]-(b:Boss)-[:FOUGHT_IN]->(p:Place)
+MATCH (:Item|Gear {name: $item})<-[g:GIVES]-(b:Boss)-[:FOUGHT_IN]->(p:Place)
 RETURN b.name AS boss, p.name AS place, g.how AS how
 ORDER BY boss, how
 ```
@@ -34,6 +36,6 @@ ORDER BY boss, how
 | Black Dragon Kalameet | Royal Wood | chest |
 | Stray Demon | Northern Undead Asylum (Revisited) | defeat |
 
-Asked with 137 different values, both databases gave the same answers as plain Python.
+Asked with 180 different values, both databases gave the same answers as plain Python.
 
 [All questions](../../README.md#questions)

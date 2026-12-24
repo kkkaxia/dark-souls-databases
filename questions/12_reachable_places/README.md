@@ -3,7 +3,8 @@
 One hop leads from a place to another place where the same item can be found. Only one item can be found in Quelaag's Domain, the Egg Vermifuge,
 and still 19 of the other 21 places are at most three hops away. The Abyss and Sanctuary Garden have no items, so nothing leads there.
 
-A hop is two relationships, so both queries divide the distance by two. In MongoDB the view `links` is used again, without bosses.
+A hop is two relationships, so both queries divide the distance by two. In MongoDB the view `links` is used again, without bosses. As in
+[question 11](../11_shortest_path/README.md), the view (44 words) is not counted in the length of the query.
 
 ## MongoDB
 

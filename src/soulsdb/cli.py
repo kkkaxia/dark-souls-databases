@@ -35,14 +35,11 @@ def ask(args) -> None:
     from soulsdb.questions import question
 
     asked = question(args.number)
-    names = list(asked.params)
-    if len(args.value) > len(names):
-        raise SystemExit(f"Question {args.number} takes these values: {', '.join(names) or 'none'}")
-    given = {name: type(asked.params[name])(value) for name, value in zip(names, args.value, strict=False)}
-    params = asked.params | given
+    data = Dataset.read()
+    params = asked.with_values(args.value, data)
     print(asked.name.replace("_", " "), params or "")
     if args.database == "python":
-        rows = asked.expected(Dataset.read(), params)
+        rows = asked.expected(data, params)
     else:
         with closing({"mongo": Mongo, "neo4j": Neo4j}[args.database]()) as connection:
             rows = connection.ask(asked, params)

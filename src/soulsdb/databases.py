@@ -1,7 +1,7 @@
 """Loads the facts into MongoDB and Neo4j and asks both the same questions.
 
 Addresses come from MONGO_URI and NEO4J_URI. Loading replaces the MongoDB database `soulsdb`
-and every node in the Neo4j database, so use the containers from docker-compose.yml.
+and deletes every node in the Neo4j database, so use the containers from docker-compose.yml.
 """
 
 from __future__ import annotations
