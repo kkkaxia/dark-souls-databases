@@ -54,24 +54,29 @@ button { font: inherit; min-width: 38px; height: 38px; color: var(--paper); back
 @media (max-width: 860px) {
   body { display: block; height: auto; }
   aside { border: 0; }
-  main { height: 95vw; max-height: 72vh; border-top: 1px solid var(--grid); }
+  main { border-top: 1px solid var(--grid); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 0 12px 16px; }
+  svg { height: 80vw; max-height: 72vh; }
+  .key, .zoom { position: static; }
 }
 </style>
 </head>
 <body>
 <aside>
   <h1>Dark Souls in two databases</h1>
-  <p>26 bosses, 22 places, 137 items. MongoDB and Neo4j give the same answers.</p>
+  <p>26 bosses, 22 places and the 100 items connected with them. MongoDB and Neo4j give the same answers.</p>
   <label for="question">Question</label>
   <select id="question"></select>
   <div id="values"></div>
   <h2 id="count" aria-live="polite"></h2>
+  <p id="note"></p>
   <ol id="answer"></ol>
   <details><summary>Query for Neo4j</summary><pre id="cypher"></pre></details>
   <details><summary>Query for MongoDB</summary><pre id="mongo"></pre></details>
   <details><summary>About this page</summary>
     <p>The answers were computed in Python when the page was built. Both databases are checked against the same answers.
     Click a boss, a place or an item to ask about it, drag the graph to move it.</p>
+    <p>The data has 137 items. The other 37 are not shown: no boss gives them and they are found in none of these places.
+    43 rewards, mostly weapons and armour, are not in the item list and are not shown either.</p>
     <p>Code and data: <a href="https://github.com/kkkaxia/dark-souls-databases">github.com/kkkaxia/dark-souls-databases</a>.
     Fan project, not affiliated with FromSoftware or Bandai Namco.</p></details>
 </aside>
@@ -182,6 +187,7 @@ function answer() {
   }));
   const count = found.rows.length - (chosen.length === 2 ? 1 : 0);
   $("count").textContent = count < 0 ? "Choose two different bosses" : `${count} ${asked.unit[count === 1 ? 0 : 1]}`;
+  $("note").textContent = asked.note;
   $("cypher").textContent = asked.cypher;
   $("mongo").textContent = asked.mongo;
 }
@@ -219,9 +225,19 @@ $("question").onchange = () => choose(Number($("question").value));
 
 // Moving and zooming
 
-const START = { x: -740, y: -560, w: 1480, h: 1100 };
-let view = { ...START };
+let view = {};
 let held = null;
+
+// The whole graph with its labels. Their width depends on the font, so it is measured.
+function fit() {
+  const boxes = [$("nodes").getBBox(), $("texts").getBBox()];
+  const x = Math.min(...boxes.map((box) => box.x)) - 12;
+  const y = Math.min(...boxes.map((box) => box.y)) - 12;
+  const right = Math.max(...boxes.map((box) => box.x + box.width)) + 12;
+  const bottom = Math.max(...boxes.map((box) => box.y + box.height)) + 12;
+  view = { x, y, w: right - x, h: bottom - y };
+  show();
+}
 
 function show() {
   svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
@@ -281,15 +297,15 @@ svg.addEventListener("pointerleave", () => hint(null));
 $("in").onclick = () => zoom(1 / 1.3);
 $("out").onclick = () => zoom(1.3);
 $("reset").onclick = () => {
-  view = { ...START };
   nodes.forEach((node, i) => { [, , , node.x, node.y] = DATA.nodes[i]; });
   arrange();
-  show();
+  arrangeLabels(new Set([...nodes.keys()].filter((i) => nodes[i].shape.classList.contains("lit"))));
+  fit();
 };
 
 arrange();
-show();
 choose(0);
+fit();
 </script>
 </body>
 </html>

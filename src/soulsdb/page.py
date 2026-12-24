@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from itertools import pairwise, product
 from pathlib import Path
 
 from soulsdb.build import ROOT
@@ -16,19 +17,37 @@ from soulsdb.reference import Rows, items_of_a_place
 
 TEMPLATE = Path(__file__).with_name("web") / "page.html"
 SCALE = 500
+Pairs = Iterable[tuple[str, str]]
 LABELS = {"start": "From", "end": "To", "place": "Place", "item": "Item", "boss": "Boss"}
 
 
 @dataclass(frozen=True)
 class Shown:
-    """A question on the page. `lit` names the highlighted nodes, `lines` is the answer as text."""
+    """A question on the page. `links` are the pairs of names the answer goes through, `lines` is the answer as text."""
 
     number: int
     title: str
     unit: tuple[str, str]
     click: str
-    lit: Callable[[Rows], list[str]]
+    links: Callable[[Dataset, dict, Rows], Pairs]
     lines: Callable[[Rows], list[tuple[str, str]]]
+    note: str = ""
+
+
+def _path_links(data: Dataset, params: dict, rows: Rows) -> Pairs:
+    return [pair for a, b in pairwise(rows) for pair in product(a["names"], b["names"])]
+
+
+def _elsewhere_links(data: Dataset, params: dict, rows: Rows) -> Pairs:
+    for row in rows:
+        yield row["boss"], row["place"]
+        for item in row["items"]:
+            yield from ((params["boss"], item), (item, row["place"]))
+
+
+def _first_hop_links(data: Dataset, params: dict, rows: Rows) -> Pairs:
+    near = [params["place"], *(row["place"] for row in rows if row["hops"] == 1)]
+    return product([row["item"] for row in items_of_a_place(data, params["place"])], near)
 
 
 QUESTIONS = [
@@ -37,7 +56,7 @@ QUESTIONS = [
         "Shortest path between two bosses",
         ("step", "steps"),
         "boss",
-        lambda rows: [name for row in rows for name in row["names"]],
+        _path_links,
         lambda rows: [(f"step {row['step']}" if row["step"] else "start", ", ".join(row["names"])) for row in rows],
     ),
     Shown(
@@ -45,7 +64,7 @@ QUESTIONS = [
         "Items found in a place",
         ("item", "items"),
         "place",
-        lambda rows: [row["item"] for row in rows],
+        lambda data, params, rows: [(row["item"], params["place"]) for row in rows],
         lambda rows: [("", f"{row['item']} ({row['type']})") for row in rows],
     ),
     Shown(
@@ -53,7 +72,7 @@ QUESTIONS = [
         "Bosses that give an item",
         ("boss", "bosses"),
         "item",
-        lambda rows: [row["boss"] for row in rows],
+        lambda data, params, rows: [(row["boss"], params["item"]) for row in rows],
         lambda rows: [("", f"{row['boss']} ({row['how']})") for row in rows],
     ),
     Shown(
@@ -61,7 +80,7 @@ QUESTIONS = [
         "Rewards of a boss found elsewhere",
         ("other boss there", "other bosses there"),
         "",
-        lambda rows: [name for row in rows for name in (row["boss"], row["place"], *row["items"])],
+        _elsewhere_links,
         lambda rows: [("", f"{row['place']}, {row['boss']}: {', '.join(row['items'])}") for row in rows],
     ),
     Shown(
@@ -69,8 +88,9 @@ QUESTIONS = [
         "Places linked by shared items",
         ("place", "places"),
         "",
-        lambda rows: [row["place"] for row in rows],
+        _first_hop_links,
         lambda rows: [(f"{row['hops']} hop{'s' * (row['hops'] > 1)}", row["place"]) for row in rows],
+        "The lines in the graph show only the first hop.",
     ),
 ]
 
@@ -93,14 +113,16 @@ def _question(data: Dataset, shown: Shown, order: dict[str, int], links: list[tu
     asked = question(shown.number)
     answers = {}
     for params in asked.variants(data):
+        if "|".join(reversed(params.values())) in answers and len(params) > 1:
+            continue  # the page reads a path backwards for the opposite direction
         rows = asked.expected(data, params)
         if rows and set(params.values()) <= order.keys():
-            lit = {*params.values(), *shown.lit(rows)}
-            if asked.name == "reachable_places":
-                lit |= {row["item"] for row in items_of_a_place(data, params["place"])}
+            pairs = {frozenset(pair) for pair in shown.links(data, params, rows)}
+            lit = {*params.values(), *(name for pair in pairs for name in pair)}
+            lit |= {row["place"] for row in rows if "hops" in row}
             answers["|".join(params.values())] = {
                 "nodes": sorted(order[name] for name in lit),
-                "links": [i for i, link in enumerate(links) if _is_lit(link, lit, rows)],
+                "links": [i for i, link in enumerate(links) if frozenset(link) in pairs],
                 "rows": shown.lines(rows),
             }
     values = sorted({name for key in answers for name in key.split("|")})
@@ -108,21 +130,12 @@ def _question(data: Dataset, shown: Shown, order: dict[str, int], links: list[tu
         "title": shown.title,
         "unit": shown.unit,
         "click": shown.click,
+        "note": shown.note,
         "mongo": asked.mongo,
         "cypher": asked.cypher,
         "params": [{"label": LABELS[name], "first": first, "values": values} for name, first in asked.params.items()],
         "answers": answers,
     }
-
-
-def _is_lit(link: tuple[str, str], lit: set[str], rows: Rows) -> bool:
-    """Links between highlighted nodes. On a path only those that lead one step further."""
-    if not set(link) <= lit:
-        return False
-    if "step" not in rows[0]:
-        return True
-    step = {name: row["step"] for row in rows for name in row["names"]}
-    return abs(step[link[0]] - step[link[1]]) == 1
 
 
 def build_page(data: Dataset, path: Path = ROOT / "docs" / "index.html") -> Path:

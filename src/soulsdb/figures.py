@@ -107,7 +107,11 @@ def graph_picture(data: Dataset, path: Path) -> None:
     for x, marker, color, text in ((-1.6, "s", BOSS, "boss"), (-1.40, "o", PLACE, "place"), (-1.19, "o", ITEM, "item")):
         ax.scatter([x], [1.045], marker=marker, color=color, s=50, clip_on=False)
         ax.text(x + 0.035, 1.045, text, va="center", fontsize=10, color=kz.INK)
-    note = f"All shortest paths, {len(data.bosses)} bosses, {len(data.places)} places and the items that connect them"
+    shown = sum(bool(item["place_ids"] or item["boss_ids"]) for item in data.items)
+    note = (
+        f"All shortest paths. The graph has {len(data.bosses)} bosses, {len(data.places)} places "
+        f"and {shown} of {len(data.items)} items, the others have no link"
+    )
     kz.title(ax, f"The two bosses farthest apart: {len(levels) - 1} steps from Priscilla to Gwyn", note)
     kz.save(fig, path)
 
