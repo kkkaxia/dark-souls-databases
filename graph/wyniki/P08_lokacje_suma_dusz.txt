@@ -1,7 +1,0 @@
--- P08_lokacje_suma_dusz.cypher: 5 wierszy
-                lokacja  suma_dusz  bossowie
-             Anor Londo      90000         2
-            Demon Ruins      80000         3
-Kiln of the First Flame      70000         1
-     Chasm of the Abyss      60000         1
-           Lost Izalith      60000         1

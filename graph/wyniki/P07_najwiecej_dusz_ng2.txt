@@ -1,7 +1,0 @@
--- P07_najwiecej_dusz_ng2.cypher: 5 wierszy
-                                       boss  dusze_ng2   hp   dlc
-                                 Four Kings     180000 9504 False
-Dragon Slayer Ornstein & Executioner Smough     160500 2645 False
-                       Gwyn, Lord of Cinder     150500 4185 False
-                               Bed of Chaos     135000    2 False
-                        Seath the Scaleless     132000 5525 False

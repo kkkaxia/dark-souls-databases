@@ -1,0 +1,28 @@
+{
+  "submitted": {
+    "links": 190,
+    "right": 163,
+    "wrong": 27,
+    "missed": 21,
+    "precision": 0.858,
+    "recall": 0.886
+  },
+  "rule on shifted rows": {
+    "links": 201,
+    "right": 173,
+    "wrong": 28,
+    "missed": 11,
+    "precision": 0.861,
+    "recall": 0.94
+  },
+  "rule on repaired rows": {
+    "links": 200,
+    "right": 184,
+    "wrong": 16,
+    "missed": 0,
+    "precision": 0.92,
+    "recall": 1.0
+  },
+  "corrections": 16,
+  "submitted wrong links on shifted rows": 11
+}

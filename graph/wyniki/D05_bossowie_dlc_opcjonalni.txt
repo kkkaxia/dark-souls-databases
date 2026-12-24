@@ -1,6 +1,0 @@
--- D05_bossowie_dlc_opcjonalni.cypher: 4 wierszy
-                      boss  opcjonalny
-     Black Dragon Kalameet        True
-           Knight Artorias       False
-Manus, Father of the Abyss       False
-        Sanctuary Guardian       False

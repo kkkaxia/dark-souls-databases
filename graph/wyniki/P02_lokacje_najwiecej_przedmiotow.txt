@@ -1,7 +1,0 @@
--- P02_lokacje_najwiecej_przedmiotow.cypher: 5 wierszy
-                           lokacja  przedmioty  bossowie
-The Duke's Archives & Crystal Cave          19         1
-                   Darkroot Garden          17         2
-                     Undead Parish          17         1
-                       Undead Burg          16         1
-                        Anor Londo          12         2

@@ -1,3 +1,0 @@
--- D08_liczba_atakow.cypher: 1 wierszy
- ataki_bossow  ataki_wg_rodzaju
-           95               113
