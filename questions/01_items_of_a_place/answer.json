@@ -1,0 +1,17 @@
+{
+  "params": {"place": "Anor Londo"},
+  "rows": [
+    {"item": "Demon Titanite", "type": "Upgrade Material"},
+    {"item": "Divine Blessing", "type": "Consumable"},
+    {"item": "Fire Keeper Soul", "type": "Consumable"},
+    {"item": "Gold Coin", "type": "Miscellaneous"},
+    {"item": "Large Titanite Shard", "type": "Upgrade Material"},
+    {"item": "Silver Coin", "type": "Miscellaneous"},
+    {"item": "Soul of a Hero", "type": "Soul"},
+    {"item": "Souvenir of Reprisal", "type": "Multiplayer Item"},
+    {"item": "Sunlight Medal", "type": "Multiplayer Item"},
+    {"item": "Throwing Knife", "type": "Projectile"},
+    {"item": "Titanite Chunk", "type": "Upgrade Material"},
+    {"item": "Twinkling Titanite", "type": "Upgrade Material"}
+  ]
+}

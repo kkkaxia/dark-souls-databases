@@ -1,0 +1,17 @@
+{
+  "params": {},
+  "rows": [
+    {"damage": "physical", "attacks": 60, "bosses": 23},
+    {"damage": "magic", "attacks": 20, "bosses": 10},
+    {"damage": "fire", "attacks": 16, "bosses": 6},
+    {"damage": "lightning", "attacks": 4, "bosses": 2},
+    {"damage": "toxic", "attacks": 3, "bosses": 1},
+    {"damage": "bleed", "attacks": 2, "bosses": 1},
+    {"damage": "curse", "attacks": 2, "bosses": 1},
+    {"damage": "dark", "attacks": 2, "bosses": 1},
+    {"damage": "acid / durability", "attacks": 1, "bosses": 1},
+    {"damage": "knockdown", "attacks": 1, "bosses": 1},
+    {"damage": "poison", "attacks": 1, "bosses": 1},
+    {"damage": "stamina / stagger", "attacks": 1, "bosses": 1}
+  ]
+}

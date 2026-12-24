@@ -1,0 +1,7 @@
+{
+  "params": {"item": "Titanite Slab"},
+  "rows": [
+    {"boss": "Black Dragon Kalameet", "place": "Royal Wood", "how": "chest"},
+    {"boss": "Stray Demon", "place": "Northern Undead Asylum (Revisited)", "how": "defeat"}
+  ]
+}

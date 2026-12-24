@@ -1,0 +1,92 @@
+{
+  "mongo": "8.3.17",
+  "neo4j": "2026.10.2",
+  "asked": 657,
+  "different": 0,
+  "questions": {
+    "01_items_of_a_place": {
+      "asked": 22,
+      "mongo_same": 22,
+      "neo4j_same": 22,
+      "mongo_words": 25,
+      "cypher_words": 20
+    },
+    "02_places_with_most_items": {
+      "asked": 22,
+      "mongo_same": 22,
+      "neo4j_same": 22,
+      "mongo_words": 28,
+      "cypher_words": 61
+    },
+    "03_strong_enemies": {
+      "asked": 27,
+      "mongo_same": 27,
+      "neo4j_same": 27,
+      "mongo_words": 21,
+      "cypher_words": 24
+    },
+    "04_souls_by_place": {
+      "asked": 22,
+      "mongo_same": 22,
+      "neo4j_same": 22,
+      "mongo_words": 37,
+      "cypher_words": 62
+    },
+    "05_damage_types": {
+      "asked": 1,
+      "mongo_same": 1,
+      "neo4j_same": 1,
+      "mongo_words": 29,
+      "cypher_words": 27
+    },
+    "06_items_by_type": {
+      "asked": 1,
+      "mongo_same": 1,
+      "neo4j_same": 1,
+      "mongo_words": 19,
+      "cypher_words": 19
+    },
+    "07_who_gives_an_item": {
+      "asked": 137,
+      "mongo_same": 137,
+      "neo4j_same": 137,
+      "mongo_words": 20,
+      "cypher_words": 25
+    },
+    "08_boss_card": {
+      "asked": 26,
+      "mongo_same": 26,
+      "neo4j_same": 26,
+      "mongo_words": 9,
+      "cypher_words": 107
+    },
+    "09_rewards_by_way": {
+      "asked": 26,
+      "mongo_same": 26,
+      "neo4j_same": 26,
+      "mongo_words": 13,
+      "cypher_words": 27
+    },
+    "10_same_items_elsewhere": {
+      "asked": 26,
+      "mongo_same": 26,
+      "neo4j_same": 26,
+      "mongo_words": 54,
+      "cypher_words": 38
+    },
+    "11_shortest_path": {
+      "asked": 325,
+      "mongo_same": 325,
+      "neo4j_same": 325,
+      "mongo_words": 94,
+      "cypher_words": 41
+    },
+    "12_reachable_places": {
+      "asked": 22,
+      "mongo_same": 22,
+      "neo4j_same": 22,
+      "mongo_words": 47,
+      "cypher_words": 26
+    }
+  }
+}

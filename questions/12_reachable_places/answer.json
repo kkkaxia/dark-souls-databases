@@ -1,0 +1,24 @@
+{
+  "params": {"place": "Quelaag's Domain"},
+  "rows": [
+    {"place": "Darkroot Garden", "hops": 1},
+    {"place": "Demon Ruins", "hops": 1},
+    {"place": "Painted World of Ariamis", "hops": 1},
+    {"place": "Anor Londo", "hops": 2},
+    {"place": "Chasm of the Abyss", "hops": 2},
+    {"place": "Kiln of the First Flame", "hops": 2},
+    {"place": "Lost Izalith", "hops": 2},
+    {"place": "Lower Undead Burg", "hops": 2},
+    {"place": "Oolacile Township Colosseum", "hops": 2},
+    {"place": "Royal Wood", "hops": 2},
+    {"place": "Sen's Fortress", "hops": 2},
+    {"place": "The Catacombs", "hops": 2},
+    {"place": "The Depths", "hops": 2},
+    {"place": "The Duke's Archives & Crystal Cave", "hops": 2},
+    {"place": "Tomb of the Giants", "hops": 2},
+    {"place": "Undead Burg", "hops": 2},
+    {"place": "Undead Parish", "hops": 2},
+    {"place": "Northern Undead Asylum", "hops": 3},
+    {"place": "Northern Undead Asylum (Revisited)", "hops": 3}
+  ]
+}
