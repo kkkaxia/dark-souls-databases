@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Dark Souls in two databases</title>
+<meta name="description" content="Graph of Dark Souls bosses, places and items. Choose a question and see the answer that MongoDB and Neo4j give.">
+<style>
+:root { --ink: #1e2648; --paper: #f6f1e6; --muted: #656b85; --grid: #ddd6c7; --place: #3d52a8; --boss: #d9560b; --item: #068c72; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 Archivo, system-ui, sans-serif; color: var(--ink); background: var(--paper); display: grid; grid-template-columns: 360px 1fr; height: 100vh; }
+aside { padding: 20px; overflow-y: auto; border-right: 1px solid var(--grid); }
+h1 { font-size: 21px; margin: 0 0 4px; }
+p { margin: 0 0 14px; color: var(--muted); }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+select { width: 100%; padding: 8px; font: inherit; color: inherit; background: #fff; border: 1px solid var(--ink); border-radius: 0; }
+h2 { font-size: 16px; margin: 20px 0 6px; }
+ol { list-style: none; margin: 0; padding: 0; }
+li { padding: 5px 0; border-top: 1px solid var(--grid); }
+li:has(b) { display: grid; grid-template-columns: 58px 1fr; }
+li b { font-weight: 600; color: #b5470f; }
+details { margin-top: 12px; border-top: 1px solid var(--grid); padding-top: 8px; }
+details p { margin-top: 8px; }
+summary { cursor: pointer; font-weight: 600; }
+pre { font: 12px/1.45 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; padding: 10px; margin: 8px 0 0; }
+a { color: #b5470f; }
+main { position: relative; overflow: hidden; }
+svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+svg.moving { cursor: grabbing; }
+.link { stroke: var(--grid); stroke-width: 1; }
+.link.lit { stroke: var(--ink); stroke-width: 2.4; }
+.node { cursor: pointer; stroke-width: 2; fill: var(--paper); }
+.node.place { stroke: var(--place); }
+.node.boss { stroke: var(--boss); }
+.node.item { stroke: var(--item); }
+.node.place.lit { fill: var(--place); }
+.node.boss.lit { fill: var(--boss); }
+.node.item.lit { fill: var(--item); }
+.node:hover { stroke: var(--ink); stroke-width: 3; }
+text { font-size: 19px; fill: var(--muted); pointer-events: none; }
+text.place { font-weight: 600; }
+text.boss { font-size: 16px; }
+text.item { display: none; fill: var(--item); font-size: 16px; font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+text.lit { display: inline; }
+text.place.lit { fill: var(--place); }
+text.boss.lit { fill: #b5470f; font-weight: 600; }
+.zoom { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 6px; }
+button { font: inherit; min-width: 38px; height: 38px; color: var(--paper); background: var(--ink); border: 0; cursor: pointer; }
+.key { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 14px; background: var(--paper); padding: 4px 8px; }
+.key i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; }
+#hint { position: absolute; display: none; padding: 4px 8px; background: var(--ink); color: #fff; font-size: 13px; pointer-events: none; }
+:focus-visible { outline: 3px solid #ffa21f; outline-offset: 1px; }
+@media (max-width: 860px) {
+  body { display: block; height: auto; }
+  aside { border: 0; }
+  main { height: 95vw; max-height: 72vh; border-top: 1px solid var(--grid); }
+}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Dark Souls in two databases</h1>
+  <p>26 bosses, 22 places, 137 items. MongoDB and Neo4j give the same answers.</p>
+  <label for="question">Question</label>
+  <select id="question"></select>
+  <div id="values"></div>
+  <h2 id="count" aria-live="polite"></h2>
+  <ol id="answer"></ol>
+  <details><summary>Query for Neo4j</summary><pre id="cypher"></pre></details>
+  <details><summary>Query for MongoDB</summary><pre id="mongo"></pre></details>
+  <details><summary>About this page</summary>
+    <p>The answers were computed in Python when the page was built. Both databases are checked against the same answers.
+    Click a boss, a place or an item to ask about it, drag the graph to move it.</p>
+    <p>Code and data: <a href="https://github.com/kkkaxia/dark-souls-databases">github.com/kkkaxia/dark-souls-databases</a>.
+    Fan project, not affiliated with FromSoftware or Bandai Namco.</p></details>
+</aside>
+<main>
+  <svg id="graph" role="img" aria-label="Graph of bosses, places and items with the answer highlighted"><g id="links"></g><g id="nodes"></g><g id="texts"></g></svg>
+  <div class="key"><span><i style="background:var(--boss);border-radius:0"></i>boss</span><span><i style="background:var(--place)"></i>place</span><span><i style="background:var(--item)"></i>item</span></div>
+  <div class="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">-</button><button id="reset">Reset</button></div>
+  <div id="hint"></div>
+</main>
+<script>
+const DATA = /*DATA*/;
+const $ = (id) => document.getElementById(id);
+const svg = $("graph");
+
+function make(tag, attributes, parent) {
+  const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+  return parent.appendChild(element);
+}
+
+const nodes = DATA.nodes.map(([name, label, kind, x, y]) => ({ name, label, kind, x, y }));
+const links = DATA.links.map(([a, b]) => ({ a: nodes[a], b: nodes[b], line: make("line", { class: "link" }, $("links")) }));
+for (const node of nodes) {
+  node.side = node.x > 0 ? 1 : -1;
+  node.bosses = links.filter(({ a, b }) => a.kind === "boss" && b === node).length;
+  node.shape = node.kind === "boss"
+    ? make("rect", { width: 17, height: 17, class: "node boss" }, $("nodes"))
+    : make("circle", { r: node.kind === "place" ? 11 : 6, class: `node ${node.kind}` }, $("nodes"));
+  const anchor = node.kind === "item" ? "middle" : node.side > 0 ? "start" : "end";
+  node.text = make("text", { class: node.kind, "text-anchor": anchor }, $("texts"));
+  node.text.textContent = node.label;
+}
+
+function put(element, values) {
+  for (const [name, value] of Object.entries(values)) element.setAttribute(name, value);
+}
+
+function arrange() {
+  for (const { a, b, line } of links) put(line, { x1: a.x, y1: a.y, x2: b.x, y2: b.y });
+  for (const node of nodes) {
+    put(node.shape, node.kind === "boss" ? { x: node.x - 8.5, y: node.y - 8.5 } : { cx: node.x, cy: node.y });
+    const [dx, dy] = { place: [0, -8 - 15 * node.bosses], boss: [node.side * 17, 6], item: node.spot || SPOTS[0] }[node.kind];
+    put(node.text, { x: node.x + dx, y: node.y + dy });
+  }
+}
+
+// Labels of items: below, above, right or left of the node, where they cover the fewest other labels.
+const SPOTS = [[0, 25, "middle"], [0, -13, "middle"], [12, 6, "start"], [-12, 6, "end"]];
+
+function overlap(a, b) {
+  const w = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+  const h = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+  return w > 0 && h > 0 ? w * h : 0;
+}
+
+function arrangeLabels(litNodes) {
+  const taken = nodes.filter((node) => node.kind !== "item").map((node) => node.text.getBBox());
+  for (const node of nodes.filter((other, i) => litNodes.has(i) && other.kind === "item")) {
+    const tried = SPOTS.map((spot) => {
+      put(node.text, { x: node.x + spot[0], y: node.y + spot[1], "text-anchor": spot[2] });
+      const box = node.text.getBBox();
+      return { spot, box, cost: taken.reduce((sum, other) => sum + overlap(box, other), 0) };
+    });
+    const best = tried.reduce((a, b) => (b.cost < a.cost ? b : a));
+    node.spot = best.spot;
+    taken.push(best.box);
+    put(node.text, { x: node.x + node.spot[0], y: node.y + node.spot[1], "text-anchor": node.spot[2] });
+  }
+}
+
+// Questions and answers
+
+let question = 0;
+let chosen = [];
+
+function find(asked) {
+  const straight = asked.answers[chosen.join("|")];
+  if (straight || chosen.length < 2) return straight;
+  const other = asked.answers[[chosen[1], chosen[0]].join("|")];
+  if (!other) return undefined;
+  const last = other.rows.length - 1; // a path is stored once and read backwards for the opposite direction
+  return { ...other, rows: other.rows.map(([head], i) => [head, other.rows[last - i][1]]) };
+}
+
+function answer() {
+  const asked = DATA.questions[question];
+  const found = find(asked) || { nodes: [], links: [], rows: [] };
+  const litNodes = new Set(found.nodes);
+  const litLinks = new Set(found.links);
+  nodes.forEach((node, i) => {
+    node.shape.classList.toggle("lit", litNodes.has(i));
+    node.text.classList.toggle("lit", litNodes.has(i));
+  });
+  links.forEach(({ line }, i) => {
+    line.classList.toggle("lit", litLinks.has(i));
+    if (litLinks.has(i)) $("links").append(line);
+  });
+  arrangeLabels(litNodes);
+  $("answer").replaceChildren(...found.rows.map(([head, text]) => {
+    const row = document.createElement("li");
+    if (head) {
+      const bold = document.createElement("b");
+      bold.textContent = head;
+      row.append(bold);
+    }
+    row.append(text);
+    return row;
+  }));
+  const count = found.rows.length - (chosen.length === 2 ? 1 : 0);
+  $("count").textContent = count < 0 ? "Choose two different bosses" : `${count} ${asked.unit[count === 1 ? 0 : 1]}`;
+  $("cypher").textContent = asked.cypher;
+  $("mongo").textContent = asked.mongo;
+}
+
+function choose(index, values) {
+  const asked = DATA.questions[index];
+  question = index;
+  chosen = values || asked.params.map((param) => param.first);
+  $("question").value = index;
+  $("values").replaceChildren(...asked.params.flatMap((param, i) => {
+    const label = document.createElement("label");
+    label.textContent = param.label;
+    label.htmlFor = `value${i}`;
+    const select = document.createElement("select");
+    select.id = `value${i}`;
+    param.values.forEach((value) => select.add(new Option(value, value)));
+    select.value = chosen[i];
+    select.onchange = () => { chosen[i] = select.value; answer(); };
+    return [label, select];
+  }));
+  answer();
+}
+
+function askAbout(node) {
+  const index = DATA.questions.findIndex((asked) => asked.click === node.kind);
+  const asked = DATA.questions[index];
+  if (!asked.params[0].values.includes(node.name)) return;
+  if (asked.params.length === 1) return choose(index, [node.name]);
+  const end = question === index ? chosen[1] : asked.params[1].first;
+  choose(index, [node.name, end !== node.name ? end : asked.params[0].first]);
+}
+
+DATA.questions.forEach((asked, i) => $("question").add(new Option(asked.title, i)));
+$("question").onchange = () => choose(Number($("question").value));
+
+// Moving and zooming
+
+const START = { x: -740, y: -560, w: 1480, h: 1100 };
+let view = { ...START };
+let held = null;
+
+function show() {
+  svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+}
+
+function inGraph(event) {
+  return new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+}
+
+function zoom(factor, center = { x: view.x + view.w / 2, y: view.y + view.h / 2 }) {
+  const w = Math.min(Math.max(view.w * factor, 250), 3400);
+  const real = w / view.w;
+  view = { x: center.x - (center.x - view.x) * real, y: center.y - (center.y - view.y) * real, w, h: view.h * real };
+  show();
+}
+
+function hint(node, event) {
+  $("hint").style.display = node ? "block" : "none";
+  if (!node) return;
+  const box = svg.getBoundingClientRect();
+  $("hint").textContent = node.name;
+  $("hint").style.left = `${Math.min(event.clientX - box.left + 14, box.width - 220)}px`;
+  $("hint").style.top = `${event.clientY - box.top + 14}px`;
+}
+
+svg.addEventListener("wheel", (event) => {
+  event.preventDefault();
+  zoom(event.deltaY > 0 ? 1.12 : 1 / 1.12, inGraph(event));
+}, { passive: false });
+svg.addEventListener("pointerdown", (event) => {
+  held = { node: nodes.find((node) => node.shape === event.target), x: event.clientX, y: event.clientY, at: inGraph(event), moved: false };
+  svg.setPointerCapture(event.pointerId);
+  svg.classList.add("moving");
+});
+svg.addEventListener("pointermove", (event) => {
+  hint(held ? held.node : nodes.find((node) => node.shape === event.target), event);
+  if (!held) return;
+  held.moved ||= Math.hypot(event.clientX - held.x, event.clientY - held.y) > 4;
+  if (!held.moved) return;
+  const at = inGraph(event);
+  if (held.node) {
+    Object.assign(held.node, { x: at.x, y: at.y });
+    arrange();
+  } else {
+    view.x += held.at.x - at.x;
+    view.y += held.at.y - at.y;
+    show();
+  }
+});
+svg.addEventListener("pointerup", () => {
+  svg.classList.remove("moving");
+  if (held && held.node && !held.moved) askAbout(held.node);
+  held = null;
+});
+svg.addEventListener("pointercancel", () => { held = null; svg.classList.remove("moving"); });
+svg.addEventListener("pointerleave", () => hint(null));
+$("in").onclick = () => zoom(1 / 1.3);
+$("out").onclick = () => zoom(1.3);
+$("reset").onclick = () => {
+  view = { ...START };
+  nodes.forEach((node, i) => { [, , , node.x, node.y] = DATA.nodes[i]; });
+  arrange();
+  show();
+};
+
+arrange();
+show();
+choose(0);
+</script>
+</body>
+</html>
