@@ -9,127 +9,145 @@
       "nodes": 1000,
       "steps": 1,
       "found": 5,
-      "mongo_ms": 0.28,
-      "neo4j_ms": 0.88
+      "graph_lookup_ms": 0.44,
+      "find_ms": 0.39,
+      "neo4j_ms": 1.54
     },
     {
       "nodes": 1000,
       "steps": 2,
       "found": 24,
-      "mongo_ms": 0.36,
-      "neo4j_ms": 0.87
+      "graph_lookup_ms": 0.54,
+      "find_ms": 0.81,
+      "neo4j_ms": 1.66
     },
     {
       "nodes": 1000,
       "steps": 3,
       "found": 89,
-      "mongo_ms": 0.47,
-      "neo4j_ms": 0.9
+      "graph_lookup_ms": 0.75,
+      "find_ms": 1.4,
+      "neo4j_ms": 1.9
     },
     {
       "nodes": 1000,
       "steps": 4,
       "found": 302,
-      "mongo_ms": 0.9,
-      "neo4j_ms": 1.07
+      "graph_lookup_ms": 1.38,
+      "find_ms": 1.83,
+      "neo4j_ms": 1.72
     },
     {
       "nodes": 1000,
       "steps": 5,
       "found": 705,
-      "mongo_ms": 1.78,
-      "neo4j_ms": 0.97
+      "graph_lookup_ms": 2.29,
+      "find_ms": 3.07,
+      "neo4j_ms": 1.57
     },
     {
       "nodes": 1000,
       "steps": 6,
       "found": 946,
-      "mongo_ms": 2.28,
-      "neo4j_ms": 1.16
+      "graph_lookup_ms": 3.1,
+      "find_ms": 4.56,
+      "neo4j_ms": 1.78
     },
     {
       "nodes": 10000,
       "steps": 1,
       "found": 5,
-      "mongo_ms": 0.29,
-      "neo4j_ms": 0.75
+      "graph_lookup_ms": 0.66,
+      "find_ms": 0.48,
+      "neo4j_ms": 1.85
     },
     {
       "nodes": 10000,
       "steps": 2,
       "found": 24,
-      "mongo_ms": 0.33,
-      "neo4j_ms": 0.73
+      "graph_lookup_ms": 0.64,
+      "find_ms": 0.86,
+      "neo4j_ms": 1.61
     },
     {
       "nodes": 10000,
       "steps": 3,
       "found": 98,
-      "mongo_ms": 0.49,
-      "neo4j_ms": 0.8
+      "graph_lookup_ms": 0.81,
+      "find_ms": 1.35,
+      "neo4j_ms": 1.48
     },
     {
       "nodes": 10000,
       "steps": 4,
       "found": 398,
-      "mongo_ms": 1.09,
-      "neo4j_ms": 0.96
+      "graph_lookup_ms": 1.49,
+      "find_ms": 1.92,
+      "neo4j_ms": 1.64
     },
     {
       "nodes": 10000,
       "steps": 5,
       "found": 1491,
-      "mongo_ms": 3.67,
-      "neo4j_ms": 1.32
+      "graph_lookup_ms": 4.91,
+      "find_ms": 3.51,
+      "neo4j_ms": 1.72
     },
     {
       "nodes": 10000,
       "steps": 6,
       "found": 4463,
-      "mongo_ms": 19.05,
-      "neo4j_ms": 1.61
+      "graph_lookup_ms": 25.11,
+      "find_ms": 6.95,
+      "neo4j_ms": 2.38
     },
     {
       "nodes": 100000,
       "steps": 1,
       "found": 5,
-      "mongo_ms": 0.31,
-      "neo4j_ms": 0.89
+      "graph_lookup_ms": 0.5,
+      "find_ms": 0.42,
+      "neo4j_ms": 1.54
     },
     {
       "nodes": 100000,
       "steps": 2,
       "found": 22,
-      "mongo_ms": 0.37,
-      "neo4j_ms": 0.9
+      "graph_lookup_ms": 0.55,
+      "find_ms": 0.83,
+      "neo4j_ms": 1.35
     },
     {
       "nodes": 100000,
       "steps": 3,
       "found": 90,
-      "mongo_ms": 0.56,
-      "neo4j_ms": 0.92
+      "graph_lookup_ms": 0.75,
+      "find_ms": 1.35,
+      "neo4j_ms": 1.47
     },
     {
       "nodes": 100000,
       "steps": 4,
       "found": 378,
-      "mongo_ms": 1.17,
-      "neo4j_ms": 0.93
+      "graph_lookup_ms": 1.61,
+      "find_ms": 1.95,
+      "neo4j_ms": 1.39
     },
     {
       "nodes": 100000,
       "steps": 5,
       "found": 1458,
-      "mongo_ms": 4.0,
-      "neo4j_ms": 1.11
+      "graph_lookup_ms": 4.97,
+      "find_ms": 3.61,
+      "neo4j_ms": 1.68
     },
     {
       "nodes": 100000,
       "steps": 6,
       "found": 5589,
-      "mongo_ms": 32.3,
-      "neo4j_ms": 3.17
+      "graph_lookup_ms": 40.01,
+      "find_ms": 8.09,
+      "neo4j_ms": 2.64
     }
   ]
 }

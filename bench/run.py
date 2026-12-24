@@ -1,8 +1,9 @@
 """How long does "how many nodes are within k steps" take on a random graph that is much bigger than the game data?
 
 Every count is checked against a breadth-first search in plain Python. Both databases hold the same graph with an index
-on the id. Run it on the containers from docker-compose.yml: python bench/run.py
-With --draw it only draws the saved numbers again.
+on the id. MongoDB is asked in two ways: one $graphLookup, or one find for every step.
+Run it on the containers from docker-compose.yml: python bench/run.py
+With --draw it only draws the saved numbers again. With --no-replanning it shows what happens without that call.
 """
 
 from __future__ import annotations
@@ -27,6 +28,12 @@ SIZES = [1_000, 10_000, 100_000]
 MEAN_DEGREE = 4
 STEPS = range(1, 7)
 STARTS, REPEATS, SEED = 10, 5, 42
+WARM_UP = 20  # rounds before anything is timed, a database that has just started answers slowly
+LINES = [
+    ("graph_lookup_ms", r"\$graphLookup", kz.SERIES[0]),
+    ("find_ms", "find per step", kz.SERIES[2]),
+    ("neo4j_ms", "Neo4j", kz.SERIES[1]),
+]
 
 
 def random_graph(size: int, seed: int = SEED) -> dict[int, list[int]]:
@@ -49,7 +56,7 @@ def load_mongo(mongo: Mongo, near: dict[int, list[int]]) -> None:
     nodes.insert_many({"_id": node, "near": others} for node, others in near.items())
 
 
-def load_neo4j(neo4j: Neo4j, near: dict[int, list[int]]) -> None:
+def load_neo4j(neo4j: Neo4j, near: dict[int, list[int]], replan: bool = True) -> None:
     clear_neo4j(neo4j)
     neo4j.run("CREATE CONSTRAINT bench_id IF NOT EXISTS FOR (n:Node) REQUIRE n.id IS UNIQUE")
     edges = [[a, b] for a, others in near.items() for b in others if a < b]
@@ -57,8 +64,8 @@ def load_neo4j(neo4j: Neo4j, near: dict[int, list[int]]) -> None:
         neo4j.run("UNWIND $part AS id CREATE (:Node {id: id})", part=part)
     for part in _parts(edges):
         neo4j.run("UNWIND $part AS e MATCH (a:Node {id: e[0]}), (b:Node {id: e[1]}) CREATE (a)-[:LINK]->(b)", part=part)
-    # Without this Neo4j keeps the plans made for the smaller graph and scans all nodes to find the start.
-    neo4j.run("CALL db.prepareForReplanning()")
+    if replan:  # samples the new index and drops saved plans, otherwise the whole index is read to find the start
+        neo4j.run("CALL db.prepareForReplanning()")
 
 
 def clear_neo4j(neo4j: Neo4j) -> None:
@@ -66,7 +73,7 @@ def clear_neo4j(neo4j: Neo4j) -> None:
         pass
 
 
-def count_mongo(mongo: Mongo, start: int, steps: int) -> int:
+def count_graph_lookup(mongo: Mongo, start: int, steps: int) -> int:
     lookup = {
         "from": "nodes",
         "startWith": "$near",
@@ -80,6 +87,17 @@ def count_mongo(mongo: Mongo, start: int, steps: int) -> int:
     return next(mongo.client["soulsdb_bench"]["nodes"].aggregate(pipeline))["n"]
 
 
+def count_find(mongo: Mongo, start: int, steps: int) -> int:
+    """Breadth-first search in Python with one plain `find` per step, without $graphLookup."""
+    nodes = mongo.client["soulsdb_bench"]["nodes"]
+    seen, last = {start}, [start]
+    for _ in range(steps):
+        found = {other for node in nodes.find({"_id": {"$in": last}}, {"near": 1}) for other in node["near"]}
+        last = list(found - seen)
+        seen |= found
+    return len(seen) - 1
+
+
 def cypher(steps: int) -> str:
     return f"MATCH (s:Node {{id: $start}})-[:LINK*1..{steps}]-(n) WHERE n <> s RETURN count(DISTINCT n) AS n"
 
@@ -88,11 +106,12 @@ def count_neo4j(neo4j: Neo4j, start: int, steps: int) -> int:
     return neo4j.run(cypher(steps), start=start)[0]["n"]
 
 
-def check_plan(neo4j: Neo4j, steps: int) -> None:
-    """Both sides must find the start through an index, otherwise the comparison is unfair."""
-    summary = neo4j.driver.execute_query("EXPLAIN " + cypher(steps), start=0, database_="neo4j").summary
-    plan = json.dumps(summary.plan)
-    assert "NodeUniqueIndexSeek" in plan, plan
+def first_operator(neo4j: Neo4j, steps: int) -> str:
+    """How the plan finds the start node."""
+    plan = neo4j.driver.execute_query("EXPLAIN " + cypher(steps), start=0, database_="neo4j").summary.plan
+    while plan.get("children"):
+        plan = plan["children"][0]
+    return plan["operatorType"].split("@")[0]
 
 
 def median_ms(count: Callable[[int], int], expected: dict[int, int]) -> float:
@@ -109,6 +128,42 @@ def median_ms(count: Callable[[int], int], expected: dict[int, int]) -> float:
     return round(statistics.median(times), 2)
 
 
+def distances(near: dict[int, list[int]]) -> dict[int, dict[int, int]]:
+    starts = random.Random(SEED).sample([node for node in near if near[node]], STARTS)
+    return {start: steps_from(start, near) for start in starts}
+
+
+def within(distance: dict[int, dict[int, int]], steps: int) -> dict[int, int]:
+    return {start: sum(0 < d <= steps for d in found.values()) for start, found in distance.items()}
+
+
+def measure_without_replanning() -> list[dict]:
+    neo4j, rows = Neo4j(), []
+    for size in SIZES:
+        near = random_graph(size)
+        load_neo4j(neo4j, near, replan=False)
+        distance = distances(near)
+        for _ in range(0 if rows else WARM_UP * len(STEPS)):
+            for start in distance:
+                count_neo4j(neo4j, start, 1)
+        time_ms = median_ms(lambda s: count_neo4j(neo4j, s, 1), within(distance, 1))
+        rows.append({"nodes": size, "steps": 1, "start_found_by": first_operator(neo4j, 1), "neo4j_ms": time_ms})
+        print(rows[-1], flush=True)
+    clear_neo4j(neo4j)
+    neo4j.run("DROP CONSTRAINT bench_id IF EXISTS")
+    neo4j.close()
+    return rows
+
+
+def warm_up(mongo: Mongo, neo4j: Neo4j, starts: list[int]) -> None:
+    for _ in range(WARM_UP):
+        for steps in STEPS:
+            for start in starts:
+                count_graph_lookup(mongo, start, steps)
+                count_find(mongo, start, steps)
+                count_neo4j(neo4j, start, steps)
+
+
 def measure() -> dict:
     mongo, neo4j = Mongo(), Neo4j()
     rows = []
@@ -116,16 +171,19 @@ def measure() -> dict:
         near = random_graph(size)
         load_mongo(mongo, near)
         load_neo4j(neo4j, near)
-        starts = random.Random(SEED).sample([node for node in near if near[node]], STARTS)
-        distance = {start: steps_from(start, near) for start in starts}
+        distance = distances(near)
+        if not rows:
+            warm_up(mongo, neo4j, list(distance))
         for steps in STEPS:
-            check_plan(neo4j, steps)
-            expected = {s: sum(0 < d <= steps for d in distance[s].values()) for s in starts}
+            # Both sides must find the start through an index, otherwise the comparison is unfair.
+            assert first_operator(neo4j, steps) == "NodeUniqueIndexSeek"
+            expected = within(distance, steps)
             row = {
                 "nodes": size,
                 "steps": steps,
                 "found": round(statistics.median(expected.values())),
-                "mongo_ms": median_ms(lambda s, k=steps: count_mongo(mongo, s, k), expected),
+                "graph_lookup_ms": median_ms(lambda s, k=steps: count_graph_lookup(mongo, s, k), expected),
+                "find_ms": median_ms(lambda s, k=steps: count_find(mongo, s, k), expected),
                 "neo4j_ms": median_ms(lambda s, k=steps: count_neo4j(neo4j, s, k), expected),
             }
             print(row, flush=True)
@@ -151,7 +209,7 @@ def draw(result: dict, path: Path) -> None:
     rows = [row for row in result["rows"] if row["nodes"] == max(SIZES)]
     fig, ax = plt.subplots(figsize=kz.WIDE)
     steps = [row["steps"] for row in rows]
-    for key, name, color in (("mongo_ms", "MongoDB", kz.SERIES[0]), ("neo4j_ms", "Neo4j", kz.SERIES[1])):
+    for key, name, color in LINES:
         values = [row[key] for row in rows]
         ax.plot(steps, values, marker="o", color=color)
         ax.annotate(
@@ -171,7 +229,7 @@ def draw(result: dict, path: Path) -> None:
     ax.grid(axis="y")
     kz.title(
         ax,
-        "Up to three steps MongoDB is faster, from four steps on Neo4j",
+        r"Six steps from the start Neo4j is fastest and \$graphLookup slowest",
         f"Random graph with {max(SIZES):,} nodes, median of {result['timed_calls']} calls, logarithmic scale",
     )
     kz.save(fig, path)
@@ -181,8 +239,15 @@ def _parts(rows: list, size: int = 10_000) -> list[list]:
     return [rows[i : i + size] for i in range(0, len(rows), size)]
 
 
+def save(result: dict | list, path: Path) -> None:
+    path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
+    if "--no-replanning" in sys.argv:
+        save(measure_without_replanning(), HERE / "no_replanning.json")
+        sys.exit()
     saved = HERE / "results.json"
     if "--draw" not in sys.argv:
-        saved.write_text(json.dumps(measure(), indent=2) + "\n", encoding="utf-8")
+        save(measure(), saved)
     draw(json.loads(saved.read_text(encoding="utf-8")), HERE / "figure.png")
